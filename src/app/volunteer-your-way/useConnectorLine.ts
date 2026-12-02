@@ -8,8 +8,93 @@ import {
   type RefObject,
 } from "react";
 
-type Point = { x: number; y: number };
+export type Point = { x: number; y: number };
 type Circle = { center: Point; radius: number };
+
+// The uniform scale + rotation + translation that maps the connector SVG's
+// own local coordinate space onto real, container-relative screen
+// coordinates. Exposed so callers can position a second, smaller image (e.g.
+// an isolated accent-dot glyph cropped out of the same artwork) at any other
+// local point on that same line, using the identical transform.
+export type ConnectorTransform = {
+  a1: number;
+  a2: number;
+  originX: number;
+  originY: number;
+};
+
+/** Maps a point in the connector SVG's local coordinate space to a
+ * container-relative screen point, using an already-fitted transform. */
+export function pointToScreen(t: ConnectorTransform, local: Point): Point {
+  return {
+    x: t.originX + t.a1 * local.x - t.a2 * local.y,
+    y: t.originY + t.a2 * local.x + t.a1 * local.y,
+  };
+}
+
+/**
+ * Positions a separately-cropped piece of the connector artwork — an SVG
+ * whose viewBox is a sub-rectangle of the original canvas starting at
+ * `viewBoxOrigin` — using the exact same transform as the full line, so it
+ * lands precisely where that piece sat in the uncropped art.
+ *
+ * Cropping matters for scroll reveals: a mask gradient runs 0→100% across
+ * the element's own box, so artwork occupying a small corner of a large
+ * mostly-empty canvas would finish revealing in a fraction of the scroll
+ * distance, with the rest spent sweeping empty space.
+ */
+export function croppedStyle(
+  t: ConnectorTransform | null,
+  viewBoxOrigin: Point,
+  viewBoxWidth: number,
+): CSSProperties | undefined {
+  if (!t) return undefined;
+  const { x, y } = pointToScreen(t, viewBoxOrigin);
+  const scale = Math.sqrt(t.a1 * t.a1 + t.a2 * t.a2);
+  const angleDeg = (Math.atan2(t.a2, t.a1) * 180) / Math.PI;
+  return {
+    position: "absolute",
+    left: `${x}px`,
+    top: `${y}px`,
+    width: `${viewBoxWidth * scale}px`,
+    height: "auto",
+    transformOrigin: "0 0",
+    transform: `rotate(${angleDeg}deg)`,
+  };
+}
+
+/**
+ * A dot is just a square crop centered on one of the line's own anchor
+ * points (e.g. `TIMELINE_1_TO`), which is already that dot's center — so no
+ * separate coordinate is needed.
+ */
+export function dotStyle(
+  t: ConnectorTransform | null,
+  localCenter: Point,
+  size: number,
+): CSSProperties | undefined {
+  return croppedStyle(
+    t,
+    { x: localCenter.x - size / 2, y: localCenter.y - size / 2 },
+    size,
+  );
+}
+
+/**
+ * Container-relative Y of a step's numbered circle badge (or, if there's no
+ * badge, the wrapper element itself) — used as a scroll-reveal trigger point
+ * alongside dot-based points, which share the same container-relative basis.
+ */
+export function getElementCenterY(
+  containerEl: HTMLElement | null,
+  el: HTMLElement | null,
+): number | null {
+  if (!containerEl || !el) return null;
+  const circleEl = findCircle(el);
+  if (!circleEl) return null;
+  const circle = measureCircle(containerEl.getBoundingClientRect(), circleEl);
+  return circle ? circle.center.y : null;
+}
 
 /**
  * Finds the numbered circle badge (rendered by StepBox) inside a step's
@@ -152,8 +237,9 @@ export function useConnectorLine(
     fromDirection?: Point;
     toDirection?: Point;
   },
-): CSSProperties | null {
+): { style: CSSProperties | null; transform: ConnectorTransform | null } {
   const [style, setStyle] = useState<CSSProperties | null>(null);
+  const [transform, setTransform] = useState<ConnectorTransform | null>(null);
   const fromGap = gaps?.fromGap ?? 0;
   const toGap = gaps?.toGap ?? 0;
   const fromDirection = gaps?.fromDirection;
@@ -207,6 +293,7 @@ export function useConnectorLine(
       transformOrigin: "0 0",
       transform: `rotate(${angleDeg}deg)`,
     });
+    setTransform({ a1, a2, originX, originY });
   }, [
     containerRef,
     fromRef,
@@ -222,5 +309,5 @@ export function useConnectorLine(
 
   useRecompute(containerRef, recompute);
 
-  return style;
+  return { style, transform };
 }

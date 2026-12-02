@@ -1,13 +1,23 @@
 "use client";
 
-import { useRef } from "react";
+import { useCallback, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import StepBox from "@/components/HowItWorks/StepBox";
 import StepBoxMobile from "@/components/HowItWorks/StepBoxMobile";
 import Footer from "@/components/Footer";
-import { useConnectorLine } from "./useConnectorLine";
-import { useScrollRevealProgress } from "./useScrollReveal";
+import {
+  useConnectorLine,
+  pointToScreen,
+  dotStyle,
+  croppedStyle,
+  getElementCenterY,
+} from "./useConnectorLine";
+import {
+  useScrollRevealProgress,
+  useRevealBetween,
+  usePointRevealed,
+} from "./useScrollReveal";
 
 // Fixed anchor points inside each connector SVG's own artwork (its accent
 // dots), in the SVG's native coordinate space. These never change — only
@@ -16,6 +26,11 @@ const TIMELINE_1_FROM = { x: 19.5, y: 274 }; // near step 1's circle
 const TIMELINE_1_TO = { x: 315.8, y: 683 }; // near step 2's circle
 const TIMELINE_2_FROM = { x: 553.5, y: 8 }; // near step 2's circle
 const TIMELINE_2_TO = { x: 8, y: 334.5 }; // near step 3's circle
+
+// The accent dot just below circle 1 — where the 1→2 segment starts. Cropped
+// out of that segment's line art into its own file so it can be timed on its
+// own (see TIMELINE_1_START_DOT_LEAD_PX) without touching the line's reveal.
+const TIMELINE_1_START_DOT = { x: 8, y: 318 };
 
 // Pixels to pull an anchor back from a circle's edge (toward the other
 // circle) so the line's own baked-in accent dot there lands visibly next to
@@ -36,6 +51,33 @@ const TIMELINE_MOB2_TO = { x: 85, y: 260 }; // near step 2's circle
 const TIMELINE_MOB3_FROM = { x: -30, y: 20 }; // near step 2's circle
 const TIMELINE_MOB3_TO = { x: -35, y: 290 }; // near step 3's circle
 const CIRCLE_GAP_MOB = 14;
+const DOT_SIZE = 16;
+
+// The hero→circle-1 stretch is cropped to just its own artwork (rather than
+// sharing part-b's full 405x691 canvas), so its reveal mask sweeps across
+// the line itself instead of mostly empty space. Matches the viewBox in
+// Timeline_0-1_part-b-early.svg.
+const EARLY_CROP_ORIGIN = { x: 23.1, y: 153.4 };
+const EARLY_CROP_WIDTH = 62;
+
+// Same for the circle-1→circle-2 stretch. Matches the viewBox in
+// Timeline_0-1_part-b-late.svg.
+const LATE_CROP_ORIGIN = { x: 2.2, y: 317.6 };
+const LATE_CROP_WIDTH = 401.8;
+
+/** Pops a dot in with a quick scale+fade instead of an abrupt visibility
+ * toggle, without disturbing the rotation `dotStyle` already applied. */
+function withReveal(
+  style: CSSProperties | undefined,
+  revealed: boolean,
+): CSSProperties {
+  return {
+    ...style,
+    transform: `${style?.transform ?? ""} scale(${revealed ? 1 : 0.4})`,
+    opacity: revealed ? 1 : 0,
+    transition: "opacity 200ms ease, transform 200ms ease",
+  };
+}
 
 const STEP_1 = {
   title: "Share Your Preferences",
@@ -72,35 +114,37 @@ export default function VolunteerYourWayClient() {
   const circle2MobRef = useRef<HTMLDivElement>(null);
   const circle3MobRef = useRef<HTMLDivElement>(null);
 
-  const timeline1Style = useConnectorLine(
-    containerRef,
-    circle1Ref,
-    circle2Ref,
-    TIMELINE_1_FROM,
-    TIMELINE_1_TO,
-    405,
-    // circle 1's own baked-in double-dot already brackets it correctly
-    // (no gap needed there) — only pull back from circle 2's end, so its
-    // dot shows above it instead of hiding behind it.
-    { toGap: CIRCLE_GAP, toDirection: UP },
-  );
-  const timeline2Style = useConnectorLine(
-    containerRef,
-    circle2Ref,
-    circle3Ref,
-    TIMELINE_2_FROM,
-    TIMELINE_2_TO,
-    562,
-    {
-      fromGap: CIRCLE_GAP,
-      fromDirection: DOWN,
-      toGap: CIRCLE_GAP,
-      toDirection: UP,
-    },
-  );
+  const { style: timeline1Style, transform: timeline1Transform } =
+    useConnectorLine(
+      containerRef,
+      circle1Ref,
+      circle2Ref,
+      TIMELINE_1_FROM,
+      TIMELINE_1_TO,
+      405,
+      // circle 1's own baked-in double-dot already brackets it correctly
+      // (no gap needed there) — only pull back from circle 2's end, so its
+      // dot shows above it instead of hiding behind it.
+      { toGap: CIRCLE_GAP, toDirection: UP },
+    );
+  const { style: timeline2Style, transform: timeline2Transform } =
+    useConnectorLine(
+      containerRef,
+      circle2Ref,
+      circle3Ref,
+      TIMELINE_2_FROM,
+      TIMELINE_2_TO,
+      562,
+      {
+        fromGap: CIRCLE_GAP,
+        fromDirection: DOWN,
+        toGap: CIRCLE_GAP,
+        toDirection: UP,
+      },
+    );
 
   // Mobile connector lines — static placement only, no scroll reveal yet.
-  const timelineMob1Style = useConnectorLine(
+  const { style: timelineMob1Style } = useConnectorLine(
     containerRef,
     heroMobRef,
     circle1MobRef,
@@ -109,7 +153,7 @@ export default function VolunteerYourWayClient() {
     62,
     { toGap: CIRCLE_GAP_MOB, toDirection: UP },
   );
-  const timelineMob2Style = useConnectorLine(
+  const { style: timelineMob2Style } = useConnectorLine(
     containerRef,
     circle1MobRef,
     circle2MobRef,
@@ -118,7 +162,7 @@ export default function VolunteerYourWayClient() {
     249,
     { toGap: CIRCLE_GAP_MOB, toDirection: UP },
   );
-  const timelineMob3Style = useConnectorLine(
+  const { style: timelineMob3Style } = useConnectorLine(
     containerRef,
     circle2MobRef,
     circle3MobRef,
@@ -128,17 +172,128 @@ export default function VolunteerYourWayClient() {
     { toGap: CIRCLE_GAP_MOB, toDirection: UP },
   );
 
-  // Scroll-driven reveal — purely additive clip-paths layered on top of the
-  // positioning above; doesn't affect left/top/width/rotation at all.
-  const timeline1ScrollProgress = useScrollRevealProgress(
-    circle1Ref,
-    circle2Ref,
-    1.05,
+  // Scroll-driven reveal — purely additive clip-paths/opacity layered on top
+  // of the positioning above; doesn't affect left/top/width/rotation at all.
+  //
+  // Each endpoint reveals independently the instant it crosses viewport
+  // center; the connecting line ramps smoothly between those two moments.
+  // Timeline 1's start (near circle 1) has no visible dot of its own (it's
+  // intentionally hidden behind the circle badge — see the gaps comment
+  // above), so circle 1 itself stands in as that end's trigger instead.
+  const getCircle1Y = useCallback(
+    () => getElementCenterY(containerRef.current, circle1Ref.current),
+    [],
   );
-  const timeline2ScrollProgress = useScrollRevealProgress(
-    circle2Ref,
-    circle3Ref,
-    0.55,
+  const getTimeline1DotY = useCallback(
+    () =>
+      timeline1Transform
+        ? pointToScreen(timeline1Transform, TIMELINE_1_TO).y
+        : null,
+    [timeline1Transform],
+  );
+  // Start dot of the 1→2 segment. Reveals on its own cue, this many pixels
+  // of scroll before it reaches screen-center (raise to reveal it sooner,
+  // negative to delay it).
+  const TIMELINE_1_START_DOT_LEAD_PX = 150;
+  const getTimeline1StartDotY = useCallback(
+    () =>
+      timeline1Transform
+        ? pointToScreen(timeline1Transform, TIMELINE_1_START_DOT).y
+        : null,
+    [timeline1Transform],
+  );
+  const timeline1StartDotRevealed = usePointRevealed(
+    containerRef,
+    getTimeline1StartDotY,
+    TIMELINE_1_START_DOT_LEAD_PX,
+  );
+
+  // Late portion: starts drawing just after that dot has finished popping in
+  // (the dot's own cue, pushed back by this gap), and runs to circle 2's dot.
+  // Raise the gap to leave a longer beat after the dot before the line moves.
+  const LINE_AFTER_START_DOT_PX = 60;
+  const getLateFromY = useCallback(() => {
+    const y = getTimeline1StartDotY();
+    return y === null
+      ? null
+      : y - TIMELINE_1_START_DOT_LEAD_PX + LINE_AFTER_START_DOT_PX;
+  }, [getTimeline1StartDotY]);
+  const timeline1LateReveal = useRevealBetween(
+    containerRef,
+    getLateFromY,
+    getTimeline1DotY,
+  );
+
+  // Early portion: hero/grass-end → circle 1. Starts this many pixels of
+  // scroll before circle 1 itself would reach center, so it still ramps in
+  // gradually like every other segment — just on an earlier cue. (Anchoring
+  // this to a fixed point on the SVG instead, e.g. where part-b's canvas
+  // begins, put that point's trigger so far up the page that it had already
+  // fired before the page even loaded, making the whole segment pop in at
+  // once instead of animating.)
+  const EARLY_LEAD_PX = 300;
+  const getEarlyFromY = useCallback(() => {
+    const y = getCircle1Y();
+    return y === null ? null : y - EARLY_LEAD_PX;
+  }, [getCircle1Y]);
+  // Ends exactly where the late portion begins (circle 1), so the two meet
+  // with no gap or overlap.
+  const timeline1EarlyReveal = useRevealBetween(
+    containerRef,
+    getEarlyFromY,
+    getCircle1Y,
+  );
+
+  const getTimeline2FromDotY = useCallback(
+    () =>
+      timeline2Transform
+        ? pointToScreen(timeline2Transform, TIMELINE_2_FROM).y
+        : null,
+    [timeline2Transform],
+  );
+  const getTimeline2ToDotY = useCallback(
+    () =>
+      timeline2Transform
+        ? pointToScreen(timeline2Transform, TIMELINE_2_TO).y
+        : null,
+    [timeline2Transform],
+  );
+  const timeline2Reveal = useRevealBetween(
+    containerRef,
+    getTimeline2FromDotY,
+    getTimeline2ToDotY,
+  );
+
+  const timeline1StartDotStyle = dotStyle(
+    timeline1Transform,
+    TIMELINE_1_START_DOT,
+    DOT_SIZE,
+  );
+
+  const timeline1EarlyStyle = croppedStyle(
+    timeline1Transform,
+    EARLY_CROP_ORIGIN,
+    EARLY_CROP_WIDTH,
+  );
+  const timeline1LateStyle = croppedStyle(
+    timeline1Transform,
+    LATE_CROP_ORIGIN,
+    LATE_CROP_WIDTH,
+  );
+  const timeline1DotStyle = dotStyle(
+    timeline1Transform,
+    TIMELINE_1_TO,
+    DOT_SIZE,
+  );
+  const timeline2FromDotStyle = dotStyle(
+    timeline2Transform,
+    TIMELINE_2_FROM,
+    DOT_SIZE,
+  );
+  const timeline2ToDotStyle = dotStyle(
+    timeline2Transform,
+    TIMELINE_2_TO,
+    DOT_SIZE,
   );
 
   // Same scroll-driven reveal for the mobile lines.
@@ -164,7 +319,11 @@ export default function VolunteerYourWayClient() {
   // an earlier one that's lower down, reading as a broken gap. Fading the
   // edge over a band hides that mismatch instead of showing it as a hard
   // break.
-  const revealMask = (progress: number, feather = 6) => {
+  const revealMask = (
+    progress: number,
+    feather = 6,
+    direction: "to bottom" | "to bottom right" | "to bottom left" = "to bottom",
+  ) => {
     // The fade band (2×feather wide) sweeps from fully above the image
     // (progress 0, box entirely transparent) to fully below it (progress 1,
     // box entirely solid black/opaque) — never straddling an edge at either
@@ -172,10 +331,27 @@ export default function VolunteerYourWayClient() {
     const band = feather * 2;
     const start = -band + progress * (100 + band);
     const end = start + band;
-    return `linear-gradient(to bottom, black 0%, black ${start}%, transparent ${end}%)`;
+    return `linear-gradient(${direction}, black 0%, black ${start}%, transparent ${end}%)`;
   };
-  const timeline1PartBMask = revealMask(timeline1ScrollProgress);
-  const timeline2Mask = revealMask(timeline2ScrollProgress);
+  // Desktop lines reveal diagonally; the dot glyphs are now separate images
+  // (see below) so they're no longer part of this mask at all. Segment 1→2
+  // sweeps along the left diagonal (top-left → bottom-right); segment 2→3
+  // sweeps the mirrored right diagonal (top-right → bottom-left).
+  const timeline1EarlyMask = revealMask(
+    timeline1EarlyReveal.progress,
+    6,
+    "to bottom right",
+  );
+  const timeline1LateMask = revealMask(
+    timeline1LateReveal.progress,
+    6,
+    "to bottom right",
+  );
+  const timeline2Mask = revealMask(
+    timeline2Reveal.progress,
+    6,
+    "to bottom left",
+  );
   const timelineMob1Mask = revealMask(timelineMob1ScrollProgress);
   const timelineMob2Mask = revealMask(timelineMob2ScrollProgress);
   const timelineMob3Mask = revealMask(timelineMob3ScrollProgress);
@@ -201,27 +377,82 @@ export default function VolunteerYourWayClient() {
         {/* Dotted connector line, part B: grass end → step 1 → step 2. Same
             file canvas and the identical position/scale/rotation as part A
             above (so the two tile together seamlessly) — only this piece
-            reveals on scroll. */}
-        {timeline1Style && (
+            reveals on scroll. Its own baked-in end dot has been cropped out
+            into a separate file (below) so it can pop in independently.
+            Split into two pieces so the hero→circle1 stretch can start
+            revealing earlier than the circle1→circle2 stretch. */}
+        {timeline1EarlyStyle && (
           <Image
-            src="/volunteer-your-way/Timeline_0-1_part-b.svg"
+            src="/volunteer-your-way/Timeline_0-1_part-b-early.svg"
             alt=""
             aria-hidden="true"
             width={405}
             height={691}
             className="pointer-events-none absolute z-20 hidden h-auto md:block"
             style={{
-              ...timeline1Style,
-              maskImage: timeline1PartBMask,
-              WebkitMaskImage: timeline1PartBMask,
+              ...timeline1EarlyStyle,
+              maskImage: timeline1EarlyMask,
+              WebkitMaskImage: timeline1EarlyMask,
+            }}
+          />
+        )}
+        {timeline1LateStyle && (
+          <Image
+            src="/volunteer-your-way/Timeline_0-1_part-b-late.svg"
+            alt=""
+            aria-hidden="true"
+            width={402}
+            height={365}
+            className="pointer-events-none absolute z-20 hidden h-auto md:block"
+            style={{
+              ...timeline1LateStyle,
+              maskImage: timeline1LateMask,
+              WebkitMaskImage: timeline1LateMask,
             }}
           />
         )}
 
-        {/* Dotted connector line: step 2 → step 3 (desktop only) */}
+        {/* Accent dot just below circle 1, where the 1→2 segment starts —
+            cropped out of that segment's line art so it keeps its own cue
+            (TIMELINE_1_START_DOT_LEAD_PX) regardless of the line's reveal. */}
+        {timeline1StartDotStyle && (
+          <Image
+            src="/volunteer-your-way/Timeline_0-1_part-b-dot-start.svg"
+            alt=""
+            aria-hidden="true"
+            width={DOT_SIZE}
+            height={DOT_SIZE}
+            className="pointer-events-none absolute z-20 hidden h-auto md:block"
+            style={withReveal(
+              timeline1StartDotStyle,
+              timeline1StartDotRevealed,
+            )}
+          />
+        )}
+
+        {/* Accent dot near step 2's circle — reveals the instant it crosses
+            viewport-center, independent of the connecting line's progress. */}
+        {timeline1DotStyle && (
+          <Image
+            src="/volunteer-your-way/Timeline_0-1_part-b-dot.svg"
+            alt=""
+            aria-hidden="true"
+            width={DOT_SIZE}
+            height={DOT_SIZE}
+            className="pointer-events-none absolute z-20 hidden h-auto md:block"
+            style={withReveal(
+              timeline1DotStyle,
+              timeline1LateReveal.toRevealed,
+            )}
+          />
+        )}
+
+        {/* Dotted connector line: step 2 → step 3 (desktop only). Both of
+            its own baked-in accent dots are cropped out into separate files
+            (below) so each can pop in independently. */}
         {timeline2Style && (
           <Image
-            src="/volunteer-your-way/Timeline_2-3.svg"
+            src="/volunteer-your-way/Timeline_2-3-line.svg"
             alt=""
             aria-hidden="true"
             width={562}
@@ -232,6 +463,31 @@ export default function VolunteerYourWayClient() {
               maskImage: timeline2Mask,
               WebkitMaskImage: timeline2Mask,
             }}
+          />
+        )}
+        {timeline2FromDotStyle && (
+          <Image
+            src="/volunteer-your-way/Timeline_2-3-dot-from.svg"
+            alt=""
+            aria-hidden="true"
+            width={DOT_SIZE}
+            height={DOT_SIZE}
+            className="pointer-events-none absolute z-20 hidden h-auto md:block"
+            style={withReveal(
+              timeline2FromDotStyle,
+              timeline2Reveal.fromRevealed,
+            )}
+          />
+        )}
+        {timeline2ToDotStyle && (
+          <Image
+            src="/volunteer-your-way/Timeline_2-3-dot-to.svg"
+            alt=""
+            aria-hidden="true"
+            width={DOT_SIZE}
+            height={DOT_SIZE}
+            className="pointer-events-none absolute z-20 hidden h-auto md:block"
+            style={withReveal(timeline2ToDotStyle, timeline2Reveal.toRevealed)}
           />
         )}
 
