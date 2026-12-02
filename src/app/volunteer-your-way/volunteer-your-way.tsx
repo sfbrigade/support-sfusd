@@ -198,7 +198,7 @@ export default function VolunteerYourWayClient() {
           />
           <Image
             src="/volunteer-your-way/step03-mobile-bottom.svg"
-            alt="gress-image"
+            alt="grass-image"
             width={393}
             height={29}
             aria-hidden="true"
