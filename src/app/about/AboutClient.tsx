@@ -29,12 +29,9 @@ const member_list = [
     role: "UX Researcher",
     url: "https://www.linkedin.com/in/emi-fogg/",
     img: "/about/members/emi_fogg.png",
-  },
-  {
-    name: "Amara Mir",
-    role: "UX Researcher",
-    url: "https://www.linkedin.com/in/amara-mir/",
-    img: "/about/members/amara_mir.png",
+    pet: "/about/pets/emi_fogg_pet.png",
+    pet_info: "Emi's pet",
+    pet_name: "Buzzer",
   },
   {
     name: "Kira Bronston",
@@ -44,12 +41,6 @@ const member_list = [
     pet: "/about/pets/kira_bronston_pet.jpg",
     pet_info: "Kira's pets",
     pet_name: "Coco and Molly",
-  },
-  {
-    name: "James Davis",
-    role: "Product Designer",
-    url: "https://www.linkedin.com/in/james-davis-design/",
-    img: "/about/members/james_davis.png",
   },
   {
     name: "Jesse Wang",
@@ -79,24 +70,6 @@ const member_list = [
     pet_name: 'Archie (nickname "Barch")',
   },
   {
-    name: "Iryna Trush",
-    role: "Software Developer",
-    url: "https://www.linkedin.com/in/trushmi/",
-    img: "/about/members/iryna_trush.png",
-  },
-  {
-    name: "Giovanni Rojas",
-    role: "Software Developer",
-    url: "https://www.linkedin.com/in/giorojas/",
-    img: "/about/members/giovanni_rojas.png",
-  },
-  {
-    name: "Jackson Tran",
-    role: "Software Developer",
-    url: "https://www.linkedin.com/in/jacksontran1/",
-    img: "/about/members/jackson_tran.png",
-  },
-  {
     name: "Alena Vinogradova",
     role: "Software Developer",
     url: "https://www.linkedin.com/in/alena-vinogradova-frntend/",
@@ -113,6 +86,15 @@ const member_list = [
     pet: "/about/pets/katherine_chai_pet.png",
     pet_info: "Katherine's pet",
     pet_name: "Coffee",
+  },
+  {
+    name: "Rory Partalis",
+    role: "Project Manager",
+    url: "https://www.linkedin.com/in/rpartalis/",
+    img: "/about/members/rory_portalis.png",
+    pet: "/about/pets/rory_partalis_plants.png",
+    pet_info: "Rory's plants",
+    pet_name: "Basil, Thyme, Dill, and Pepper",
   },
 ];
 const pastContributors = [
@@ -153,12 +135,52 @@ const pastContributors = [
     name: "Melinda Kreuser",
     link: "https://www.linkedin.com/in/melindakreuser/",
   },
+  {
+    name: "Amara Mir",
+    role: "UX Researcher",
+    url: "https://www.linkedin.com/in/amara-mir/",
+    img: "/about/members/amara_mir.png",
+  },
+  {
+    name: "Iryna Trush",
+    role: "Software Developer",
+    url: "https://www.linkedin.com/in/trushmi/",
+    img: "/about/members/iryna_trush.png",
+  },
+  {
+    name: "Giovanni Rojas",
+    role: "Software Developer",
+    url: "https://www.linkedin.com/in/giorojas/",
+    img: "/about/members/giovanni_rojas.png",
+  },
+  {
+    name: "James Davis",
+    role: "Product Designer",
+    url: "https://www.linkedin.com/in/james-davis-design/",
+    img: "/about/members/james_davis.png",
+  },
+  {
+    name: "Jackson Tran",
+    role: "Software Developer",
+    url: "https://www.linkedin.com/in/jacksontran1/",
+    img: "/about/members/jackson_tran.png",
+  },
 ];
 const partnerList = [
   {
     name: "San Francisco Education Fund",
     img: "/about/ed_fund_logo.png",
     link: "https://sfedfund.org/",
+  },
+  {
+    name: "826 Valencia",
+    img: "/about/826_valencia.png",
+    link: "https://826valencia.org/",
+  },
+  {
+    name: "Mission Bit",
+    img: "/about/mission_bit_logo.jpg",
+    link: "https://missionbit.org/",
   },
   {
     name: "Good Neighbor Lab",
@@ -180,10 +202,13 @@ export default function AboutClient() {
         </h1>
         <Image
           src="/about-graphic.png"
-          alt="Arrow Icon"
+          alt="Support SF Schools illustration"
           className="w-10/12 lg:w-6/12"
-          width={240}
-          height={240}
+          width={2737}
+          height={930}
+          // Keep in sync with md:px-36 on the parent and the w-10/12 / lg:w-6/12 widths
+          sizes="(min-width: 1024px) calc(50vw - 144px), (min-width: 768px) calc(83.33vw - 240px), 83.33vw"
+          priority
         />
       </div>
       <div className="mx-auto flex max-md:px-8 md:w-5/6 lg:w-4/6">
