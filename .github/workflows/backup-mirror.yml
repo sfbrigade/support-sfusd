@@ -4,13 +4,22 @@ name: Repo mirror backup
 # git bundle and stores it as a workflow artifact on a schedule. Runs
 # independently of any one developer's machine.
 #
-# To restore from a downloaded bundle:
-#   git clone support-sfusd-<date>.bundle restored-repo
-#   cd restored-repo && git push --mirror <target-remote-url>
+# To restore from a downloaded bundle, clone it with --mirror so every branch
+# comes back as a real branch (refs/heads/*). A plain `git clone` would only
+# create the default branch locally and leave the rest as origin/* remote refs.
+#   git clone --mirror support-sfusd-<date>.bundle restored.git
+#   cd restored.git
+#   git push <target-remote-url> 'refs/heads/*:refs/heads/*' 'refs/tags/*:refs/tags/*'
+# (refs/pull/* are kept in the bundle for reference, but GitHub won't accept
+# pushes to them, so push only branches and tags.)
 on:
   schedule:
     - cron: "0 8 * * 0" # every Sunday at 08:00 UTC
   workflow_dispatch: {} # allow running it manually from the Actions tab
+
+# Read-only: the job only clones the repo and uploads an artifact.
+permissions:
+  contents: read
 
 jobs:
   backup:
@@ -26,6 +35,18 @@ jobs:
           git -C mirror.git bundle create "../support-sfusd-$DATE.bundle" --all
           git -C mirror.git bundle verify "../support-sfusd-$DATE.bundle"
           echo "BUNDLE_NAME=support-sfusd-$DATE.bundle" >> "$GITHUB_ENV"
+
+      - name: Check every branch restores as a real branch
+        run: |
+          git clone --mirror "$BUNDLE_NAME" restore-check.git
+          EXPECTED=$(git -C mirror.git for-each-ref --format='%(refname)' refs/heads | sort)
+          RESTORED=$(git -C restore-check.git for-each-ref --format='%(refname)' refs/heads | sort)
+          if [ "$EXPECTED" != "$RESTORED" ]; then
+            echo "::error::Branches restored from the bundle don't match the repo"
+            diff <(echo "$EXPECTED") <(echo "$RESTORED") || true
+            exit 1
+          fi
+          echo "All $(echo "$EXPECTED" | wc -l) branches restore as refs/heads/*"
 
       - uses: actions/upload-artifact@v4
         with:
