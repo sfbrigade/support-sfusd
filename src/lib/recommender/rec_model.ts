@@ -8,8 +8,11 @@ import {
   type SurveyAnswers,
 } from "./survey";
 
+// Weights are whole numbers 0-5, as in the Model Template sheets.
+export type Weight = 0 | 1 | 2 | 3 | 4 | 5;
+
 // How strongly selecting an option points to each partner.
-export type PartnerWeights = Readonly<Record<Partner, number>>;
+export type PartnerWeights = Readonly<Record<Partner, Weight>>;
 
 // A weight for every option of every question.
 export type Weights = {
