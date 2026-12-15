@@ -20,9 +20,7 @@ export default function NoMatchState() {
           className="pointer-events-none absolute inset-x-0 top-12 z-0 hidden h-auto w-full md:block"
         />
 
-        {/* order-* reorders heading/character for mobile vs desktop; the
-            mobile/desktop paragraph pairs below merge vs. split the text,
-            since one string can't be both. */}
+        {/* order-* reorders heading/character for mobile vs desktop; paragraphs below merge vs. split the text. */}
         <div className="relative z-10 flex w-full max-w-5xl flex-col items-center rounded-3xl bg-white px-6 py-10 text-center shadow-[0_20px_50px_rgba(0,0,0,0.12)] md:px-14 md:py-12">
           <Image
             src="/survey-page/no-matches-character.svg"
