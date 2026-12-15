@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import ContactUs from "@/components/ContactUs";
 
-export default function ErrorState() {
+export default function ErrorState({ onRetry }: { onRetry?: () => void }) {
   const [showContactForm, setShowContactForm] = useState(false);
   const handleOpen = () => setShowContactForm(true);
   const handleClose = () => setShowContactForm(false);
@@ -63,9 +63,9 @@ export default function ErrorState() {
             className="mt-6 h-[110px] w-auto md:hidden"
           />
 
-          {/* No submit/retry flow exists yet; wired up with the step machine. */}
           <button
             type="button"
+            onClick={onRetry}
             className="mt-8 w-full max-w-xs rounded-lg bg-brand-azure px-6 py-3 font-lato text-base font-semibold text-white transition-opacity hover:opacity-90"
           >
             Try Again
