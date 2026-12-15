@@ -6,3 +6,10 @@ export default function QuestionsClient() {
   // TODO: question steps + loading state will be added here as a step state machine.
   return <ResultState result={SF_EDUCATION_FUND} />;
 }
+
+// UNCOMMENT TO SEE NO MATCH SCREEN
+
+// import NoMatchState from "./NoMatchState";
+// export default function QuestionsClient() {
+//   return <NoMatchState />;
+// }
