@@ -1,10 +1,10 @@
 "use client";
 
-import ErrorState from "./ErrorState";
-export default function QuestionsClient() {
-  // TODO: question steps + loading state will be added here as a step state machine.
-  return <ErrorState />;
-}
+// import ErrorState from "./ErrorState";
+// export default function QuestionsClient() {
+//   // TODO: question steps + loading state will be added here as a step state machine.
+//   return <ErrorState />;
+// }
 
 // UNCOMMENT TO SEE RESULT SCREEN
 
@@ -20,3 +20,15 @@ export default function QuestionsClient() {
 // export default function QuestionsClient() {
 //   return <NoMatchState />;
 // }
+
+// UNCOMMENT TO SEE LEAVE SURVEY SCREEN
+
+import LeaveSurveyModal from "./LeaveSurveyModal";
+export default function QuestionsClient() {
+  return (
+    <LeaveSurveyModal
+      onContinue={() => console.log("continue")}
+      onLeave={() => console.log("leave")}
+    />
+  );
+}
