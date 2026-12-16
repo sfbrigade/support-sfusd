@@ -14,9 +14,7 @@ export default function LoadingState() {
 function DesktopLoadingState() {
   return (
     <section className="relative hidden w-full flex-col items-center overflow-hidden bg-white px-4 py-16 md:flex md:h-full md:bg-[#E9FAFC]">
-      {/* Grass + mascot — grass scaled to its natural aspect ratio, anchored to the
-          bottom; the mascot is positioned as a percentage of the shared 1440x234
-          canvas so it lines up exactly where it sat in the original combined art */}
+      {/* Mascot positioned as a % of the shared 1440x234 canvas to match the original combined art. */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0">
         <Image
           src="/survey-page/grass-bottom.svg"

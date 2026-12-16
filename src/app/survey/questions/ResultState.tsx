@@ -37,9 +37,7 @@ export default function ResultState({
 
       {/* Card */}
       <div className="relative z-10 w-full max-w-5xl rounded-3xl bg-white px-6 py-10 text-center shadow-[0_20px_50px_rgba(0,0,0,0.12)] md:px-14 md:py-12">
-        {/* left-0 + -translate-x-1/2 centers the character on the card's
-            left edge regardless of its own width; it bleeds down far enough
-            to bridge the gap to the grass below. Desktop only. */}
+        {/* left-0 + -translate-x-1/2 centers the character on the card's left edge; bleeds down to the grass. Desktop only. */}
         <div className="pointer-events-none absolute -bottom-16 left-0 z-20 hidden h-[212px] w-auto -translate-x-1/2 md:block">
           <Image
             src={result.characterSrc}
@@ -119,9 +117,7 @@ export default function ResultState({
         </div>
       </div>
 
-      {/* Grass + character (mobile) — bottom-[22.1%] lines the character's
-          feet up with the SVG's flat ground line. z-20 beats the card's
-          explicit z-10, which would otherwise win over z-index:auto. */}
+      {/* Grass + character (mobile) — bottom-[22.1%] matches the SVG's flat ground line; z-20 beats the card's z-10. */}
       <div className="relative z-20 -mx-4 mt-16 self-stretch md:hidden">
         <Image
           src="/survey-page/grass-mobile.svg"
@@ -153,10 +149,7 @@ export default function ResultState({
         </div>
       </div>
 
-      {/* Grass (desktop) — self-stretch + -mx-4 reaches true screen edges
-          (left-1/2 + -translate-x-1/2 doesn't work on a flex item). The -mt
-          shift closes most of the transparent space above the SVG's flat
-          ground line, leaving a gap while its bush shapes rise above it. */}
+      {/* Grass (desktop) — self-stretch + -mx-4 reaches screen edges; -mt trims the SVG's empty space above its flat ground line. */}
       <div className="pointer-events-none relative -z-10 -mx-4 hidden self-stretch md:block">
         <Image
           src="/survey-page/grass-bottom.svg"
