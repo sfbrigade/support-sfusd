@@ -1,76 +1,64 @@
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- static SVG art; next/image adds nothing for unoptimized SVGs */
 
+// Figma: Home › "Our Mission" (desktop 18332:3817, tablet 18332:5701, mobile 18332:7584).
+// Breakpoints follow the rest of the home page: mobile ≤809, tablet 810–1199, desktop ≥1200.
+// The section stays non-positioned so the hero's cloud layer above it keeps painting on top.
 export default function OurMission() {
-	return (
-		<section
-			className="flex w-full items-center bg-[#E6F8FC] pb-[60px] min-[810px]:min-h-dvh-with-fallback min-[810px]:pb-[80px]"
-			style={{
-				paddingTop: "calc(var(--navbar-top-offset, 0px) + clamp(5.5rem, 12vh, 7.5rem))",
-			}}
-		>
-			<div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8 xl:px-10 max-[809px]:max-w-[350px] max-[809px]:px-0 min-[810px]:max-[1199px]:max-w-[730px] min-[810px]:max-[1199px]:px-0 min-[1440px]:px-[72px] min-[1920px]:px-[88px] min-[2560px]:px-[96px]">
-				<div className="hidden items-end gap-8 min-[1200px]:flex lg:gap-10 xl:gap-14">
-					<div className="w-full max-w-[660px] lg:max-w-[700px] xl:max-w-[800px] 2xl:max-w-[880px]">
-						<Image
-							src="/home-page/our-mission.svg"
-							alt="Illustration showing a school and community members"
-							width={750}
-							height={460}
-							className="h-auto w-full"
-							priority={false}
-						/>
-					</div>
+  return (
+    <section className="flex w-full flex-col items-center bg-[#E9FAFC] px-5 pt-[165px] min-[810px]:justify-between min-[810px]:gap-16 min-[810px]:px-[7.3vw] min-[810px]:pt-[clamp(160px,29.7vh,304px)] min-[810px]:min-h-dvh-with-fallback min-[1200px]:px-[clamp(72px,8.9vw,128px)]">
+      <div className="relative w-full max-w-[320px] min-[810px]:max-w-[1184px]">
+        {/* Corner brackets peeking out from behind the card */}
+        <div
+          aria-hidden
+          className="absolute -right-[15px] -top-[25px] h-[70px] w-[70px] rounded-tr-[32px] bg-[#8BF2FF] min-[810px]:-right-[47px] min-[810px]:-top-[49px] min-[810px]:h-[211px] min-[810px]:w-[211px] min-[810px]:rounded-tr-[55px] min-[1200px]:-right-[55px] min-[1200px]:h-[247px] min-[1200px]:w-[247px] min-[1200px]:rounded-tr-[64px]"
+        />
+        <div
+          aria-hidden
+          className="absolute -bottom-[30px] -left-[15px] h-[70px] w-[70px] rounded-bl-[32px] bg-[#8BF2FF] min-[810px]:-bottom-[53px] min-[810px]:-left-[48px] min-[810px]:h-[211px] min-[810px]:w-[211px] min-[810px]:rounded-bl-[55px] min-[1200px]:-bottom-[54px] min-[1200px]:-left-[56px] min-[1200px]:h-[247px] min-[1200px]:w-[247px] min-[1200px]:rounded-bl-[64px]"
+        />
 
-          <div className="w-full rounded-[26px] bg-white p-8 lg:p-10 xl:p-12 2xl:p-14">
-            <h2 className="text-[48px] font-medium leading-none text-[#357BE8] lg:text-[52px] xl:text-[60px] min-[1440px]:text-[64px] min-[1920px]:text-[72px] min-[2560px]:text-[80px]">
+        <div className="relative flex flex-col overflow-hidden rounded-3xl bg-white p-8 min-[810px]:min-h-[411px] min-[810px]:flex-row min-[810px]:p-0">
+          <div className="text-center min-[810px]:flex min-[810px]:basis-[53.2%] min-[810px]:flex-col min-[810px]:justify-center min-[810px]:p-8 min-[810px]:text-left">
+            <h2 className="font-fredoka text-[32px] font-medium leading-[normal] text-brand-azure min-[810px]:text-[56px] min-[1200px]:text-[64px]">
               Our Mission
             </h2>
-
-            <p className="mt-5 text-[24px] leading-[1.38] text-[#2A2A2A] lg:mt-6 lg:text-[26px] xl:text-[28px] min-[1440px]:text-[20px] min-[1920px]:text-[22px] min-[2560px]:text-[24px]">
-              We believe public schools can be at the heart of every community
-              and neighborhood. When more people give their time and talents,
-              students thrive, schools flourish, and neighborhoods become
-              stronger.
-            </p>
-
-            <p className="mt-8 text-[24px] leading-[1.38] text-[#2A2A2A] lg:mt-9 lg:text-[26px] xl:text-[28px] min-[1440px]:text-[20px] min-[1920px]:text-[22px] min-[2560px]:text-[24px]">
-              Our goal is to connect community members with meaningful
-              volunteer opportunities that support public schools and create
-              lasting impact.
-            </p>
+            <div className="mt-6 text-[14px] leading-[16px] text-brand-raisin min-[810px]:mt-10 min-[810px]:max-w-[440px] min-[810px]:text-[16px] min-[810px]:leading-[24px] min-[1200px]:mt-12 min-[1200px]:max-w-none min-[1200px]:text-[20px] min-[1200px]:leading-[26px]">
+              <p className="mb-4 min-[810px]:mb-6">
+                We believe public schools are at the heart of every
+                neighborhood. When more people give their time and talents,
+                students thrive, schools flourish, and neighborhoods become
+                stronger.
+              </p>
+              <p>
+                Our goal is to connect community members with meaningful
+                volunteer opportunities that support public schools and create
+                lasting impact.
+              </p>
+            </div>
           </div>
-        </div>
 
-        <div className="min-[1200px]:hidden">
-          <h2 className="text-center text-[32px] font-medium leading-none text-[#357BE8] min-[810px]:text-[56px]">
-            Our Mission
-          </h2>
-
-          <p className="mt-6 text-[14px] leading-[1.5] text-[#2A2A2A] min-[810px]:mt-8 min-[810px]:text-[16px]">
-            We believe public schools can be at the heart of every community
-            and neighborhood. When more people give their time and talents,
-            students thrive, schools flourish, and neighborhoods become
-            stronger.
-          </p>
-
-          <p className="mt-7 text-[14px] leading-[1.5] text-[#2A2A2A] min-[810px]:mt-4 min-[810px]:text-[16px]">
-            Our goal is to connect community members with meaningful
-            volunteer opportunities that support public schools and create
-            lasting impact.
-          </p>
-
-          <div className="mt-8">
-            <Image
+          <div className="relative mt-8 h-[192px] bg-[#C3F8FF] min-[810px]:mt-0 min-[810px]:h-auto min-[810px]:flex-1">
+            <img
               src="/home-page/our-mission.svg"
-              alt="Illustration showing a school and community members"
-              width={900}
-              height={900}
-              className="h-auto w-full"
-              priority={false}
+              alt="Illustration of a schoolhouse with community members waving"
+              width={576}
+              height={291}
+              loading="lazy"
+              className="absolute bottom-0 left-0 h-auto w-full max-w-none min-[810px]:w-[107.2%]"
             />
           </div>
         </div>
       </div>
+
+      <img
+        src="/home-page/mission-bridge-banner.svg"
+        alt=""
+        aria-hidden
+        width={634}
+        height={140}
+        loading="lazy"
+        className="relative -mb-[25px] mt-[125px] h-auto w-[317px] max-w-full min-[810px]:-mb-[19px] min-[810px]:mt-0 min-[810px]:w-[634px] min-[1200px]:-mb-[37px] min-[1200px]:w-[792px]"
+      />
     </section>
   );
 }
