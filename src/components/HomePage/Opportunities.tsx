@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- static SVG art; next/image adds nothing for unoptimized SVGs */
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -10,9 +10,10 @@ type Opportunity = {
   title: string;
   description: string;
   date: string;
+  schoolName: string;
   location: string;
-  accentFrom: string;
-  accentTo: string;
+  /** Placeholder color shown where the opportunity's photo will go. */
+  accent: string;
 };
 
 const OPPORTUNITIES: Opportunity[] = [
@@ -20,21 +21,21 @@ const OPPORTUNITIES: Opportunity[] = [
     id: "back-to-school-setup-day",
     provider: "SF Ed Fund",
     title: "Back to School Setup Day",
-    description: "Help set up teacher's classrooms!",
-    date: "Fri, Aug 14, 2027 · 9AM-4PM",
+    description: "Help set up teacher’s classrooms!",
+    date: "Fri, Aug 14, 2026 · 9AM-4PM",
+    schoolName: "School Name",
     location: "City-wide",
-    accentFrom: "#DCEFFB",
-    accentTo: "#BFE3FF",
+    accent: "#D1E1FF",
   },
   {
     id: "coding-project-volunteer",
     provider: "Mission Bit",
     title: "Coding project volunteer",
     description: "Help students with summer coding projects!",
-    date: "Jun 23 - Jul 30, 2027 · 4-6PM",
+    date: "Jun 23-Jul 30, 2026 · 4-6PM",
+    schoolName: "School Name",
     location: "329 Bryant St. SF",
-    accentFrom: "#FDE7D3",
-    accentTo: "#FBCE9E",
+    accent: "#FED38E",
   },
   {
     id: "cantonese-translation-support",
@@ -42,9 +43,9 @@ const OPPORTUNITIES: Opportunity[] = [
     title: "Cantonese translation support",
     description: "Translate elementary school communication into Cantonese",
     date: "Year-round",
+    schoolName: "School Name",
     location: "Remote",
-    accentFrom: "#E4F5E1",
-    accentTo: "#C3E9BC",
+    accent: "#BCFFCF",
   },
   {
     id: "reading-buddies-program",
@@ -52,9 +53,9 @@ const OPPORTUNITIES: Opportunity[] = [
     title: "Reading Buddies Program",
     description: "Read one-on-one with 2nd graders during lunch.",
     date: "Tue & Thu, Sept-May · 12-1PM",
+    schoolName: "School Name",
     location: "Various Elementary Schools",
-    accentFrom: "#FDE1F0",
-    accentTo: "#FBC7E3",
+    accent: "#D1E1FF",
   },
   {
     id: "career-day-speaker",
@@ -62,9 +63,9 @@ const OPPORTUNITIES: Opportunity[] = [
     title: "Career Day Speaker",
     description: "Share your career journey with middle schoolers.",
     date: "Fri, Oct 9, 2026 · 10AM-12PM",
+    schoolName: "School Name",
     location: "Various Middle Schools",
-    accentFrom: "#EDE4FB",
-    accentTo: "#D8C7F5",
+    accent: "#FED38E",
   },
   {
     id: "garden-club-helper",
@@ -72,27 +73,26 @@ const OPPORTUNITIES: Opportunity[] = [
     title: "Garden Club Helper",
     description: "Help students plant and tend the campus garden.",
     date: "Saturdays, Sept-Jun · 9-11AM",
+    schoolName: "School Name",
     location: "City-wide",
-    accentFrom: "#FFF6D6",
-    accentTo: "#FFE9A8",
+    accent: "#BCFFCF",
   },
 ];
 
 function CalendarIcon() {
   return (
     <svg
-      width="15"
-      height="15"
+      aria-hidden
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="shrink-0"
+      className="mt-[0.1em] h-[1.1em] w-[1.1em] shrink-0"
     >
       <rect x="3" y="4" width="18" height="18" rx="2" />
-      <path d="M16 2v4M8 2v4M3 10h18" />
+      <path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" />
     </svg>
   );
 }
@@ -100,15 +100,14 @@ function CalendarIcon() {
 function PinIcon() {
   return (
     <svg
-      width="15"
-      height="15"
+      aria-hidden
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="shrink-0"
+      className="mt-[0.1em] h-[1.1em] w-[1.1em] shrink-0"
     >
       <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
       <circle cx="12" cy="10" r="3" />
@@ -116,214 +115,219 @@ function PinIcon() {
   );
 }
 
-function ArrowRightIcon() {
+function ArrowIcon({
+  direction = "right",
+  className = "",
+}: {
+  direction?: "left" | "right";
+  className?: string;
+}) {
   return (
     <svg
-      width="10"
-      height="10"
+      aria-hidden
       viewBox="0 0 24 24"
       fill="none"
-      stroke="white"
-      strokeWidth="3"
+      stroke="currentColor"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
+      className={`${direction === "left" ? "rotate-180" : ""} ${className}`}
     >
       <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
   );
 }
 
-function ChevronIcon({ direction }: { direction: "left" | "right" }) {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={direction === "left" ? "rotate-180" : ""}
-    >
-      <path d="M9 6l6 6-6 6" />
-    </svg>
-  );
-}
-
 function OpportunityCard({ opportunity }: { opportunity: Opportunity }) {
   return (
-    <article className="flex h-full w-full flex-col overflow-hidden rounded-[14px] bg-white text-left shadow-[0_2px_10px_rgba(0,0,0,0.08)]">
+    <article className="flex h-full min-h-[362px] w-full flex-col overflow-hidden rounded-2xl bg-[#FFFFFC] text-left shadow-[0_2px_6px_rgba(0,0,0,0.08)] min-[810px]:min-h-[423px] min-[1200px]:min-h-[421px]">
       <div
-        className="h-[min(110px,13vh)] w-full md:h-[min(130px,13vh)] lg:h-[min(160px,14vh)] xl:h-[min(180px,14vh)]"
-        style={{
-          background: `linear-gradient(135deg, ${opportunity.accentFrom}, ${opportunity.accentTo})`,
-        }}
+        aria-hidden
+        className="h-[140px] w-full shrink-0"
+        style={{ backgroundColor: opportunity.accent }}
       />
 
-      <div className="flex flex-1 flex-col gap-1.5 p-5 lg:p-5 xl:p-5">
-        <p className="italic text-[10px] text-black min-[810px]:text-[12px] min-[1440px]:text-[12px] min-[1920px]:text-[13px] min-[2560px]:text-[14px]">{opportunity.provider}</p>
+      <div className="flex flex-1 flex-col px-3 pb-4 pt-4 min-[810px]:px-4 min-[810px]:pt-5">
+        <p className="text-[10px] italic text-black min-[1200px]:text-[12px]">
+          {opportunity.provider}
+        </p>
 
-        <h3 className="text-[14px] font-medium leading-snug text-[#2A2A2A] xl:text-[22px] min-[810px]:text-[16px] min-[1440px]:text-[20px] min-[1920px]:text-[22px] min-[2560px]:text-[24px]">
+        <h3 className="mt-3 font-fredoka text-[14px] font-semibold leading-[1.2] text-black min-[810px]:text-[16px] min-[1200px]:mt-4 min-[1200px]:text-[20px]">
           {opportunity.title}
         </h3>
 
-        <p className="text-[12px] leading-snug text-[#5B5B5B] xl:text-[16px] min-[810px]:text-[14px] min-[1440px]:text-[20px] min-[1920px]:text-[22px] min-[2560px]:text-[24px]">
+        <p className="mt-1 font-fredoka text-[12px] leading-[1.2] tracking-[0.02em] text-[#5B5B5B] min-[810px]:text-[14px] min-[1200px]:text-[16px]">
           {opportunity.description}
         </p>
 
-        <div className="mt-1 flex flex-col gap-1.5 text-[12px] text-[#5B5B5B] min-[810px]:text-[14px] min-[1440px]:text-[12px] min-[1920px]:text-[13px] min-[2560px]:text-[14px]">
-          <span className="flex items-center gap-2">
+        <div className="mt-3 flex flex-col gap-2 font-fredoka text-[12px] leading-[1.45] tracking-[0.02em] text-[#5B5B5B] min-[810px]:text-[14px] min-[1200px]:text-[16px]">
+          <p className="flex gap-2">
             <CalendarIcon />
             {opportunity.date}
-          </span>
-          <span className="flex items-center gap-2">
+          </p>
+          <p className="flex gap-2">
             <PinIcon />
-            {opportunity.location}
-          </span>
+            <span>
+              {opportunity.schoolName}
+              <br />
+              {opportunity.location}
+            </span>
+          </p>
         </div>
 
         <Link
           href="/survey"
-          className="mt-auto inline-flex w-fit items-center gap-2 self-start rounded-md border border-[#3A86FF] bg-white px-4 py-1.5 text-sm font-semibold text-[#3A86FF] transition hover:bg-[#EAF3FF] lg:px-5 lg:py-2 min-[810px]:text-[16px] min-[1440px]:text-[16px] min-[1920px]:text-[18px] min-[2560px]:text-[20px]"
+          className="mt-auto inline-flex h-[30px] w-fit items-center gap-2 self-start rounded border border-brand-azure/50 px-4 font-fredoka text-[12px] font-medium text-brand-azure transition-colors hover:bg-[#EAF3FF] min-[810px]:h-9 min-[810px]:text-[14px] min-[1200px]:text-[16px]"
         >
           Sign up on their website
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#3A86FF]">
-            <ArrowRightIcon />
-          </span>
+          <ArrowIcon className="h-[1.1em] w-[1.1em]" />
         </Link>
       </div>
     </article>
   );
 }
 
+const ARROW_BUTTON =
+  "flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-brand-azure shadow-[0_2px_8px_rgba(0,0,0,0.12)] transition-colors hover:bg-[#EAF3FF] min-[810px]:h-16 min-[810px]:w-16";
+
+// Figma: Home › "Featured Opportunities" (desktop 18332:3817, tablet 18332:5701, mobile 18332:7584).
+// Breakpoints follow the rest of the home page: mobile ≤809, tablet 810–1199, desktop ≥1200.
 export default function Opportunities() {
   const [itemsPerView, setItemsPerView] = useState(3);
   const [page, setPage] = useState(0);
 
   useEffect(() => {
-    const mqDesktop = window.matchMedia("(min-width: 810px)");
-    const updateItemsPerView = () => setItemsPerView(mqDesktop.matches ? 3 : 1);
+    const mqTablet = window.matchMedia("(min-width: 810px)");
+    const updateItemsPerView = () => setItemsPerView(mqTablet.matches ? 3 : 1);
     updateItemsPerView();
-    mqDesktop.addEventListener("change", updateItemsPerView);
-    return () => mqDesktop.removeEventListener("change", updateItemsPerView);
+    mqTablet.addEventListener("change", updateItemsPerView);
+    return () => mqTablet.removeEventListener("change", updateItemsPerView);
   }, []);
 
-  const totalPages = Math.max(1, Math.ceil(OPPORTUNITIES.length / itemsPerView));
+  const totalPages = Math.max(
+    1,
+    Math.ceil(OPPORTUNITIES.length / itemsPerView),
+  );
 
   useEffect(() => {
     setPage((current) => Math.min(current, totalPages - 1));
   }, [totalPages]);
 
-  const goToPage = (index: number) => setPage((index + totalPages) % totalPages);
+  const goToPage = (index: number) =>
+    setPage((index + totalPages) % totalPages);
 
   return (
-    <section
-      className="flex w-full items-center bg-[#FDF6E8] pb-[60px] min-[810px]:min-h-dvh-with-fallback min-[810px]:pb-[80px]"
-      style={{
-        paddingTop: "calc(var(--navbar-top-offset, 0px) + clamp(5.5rem, 12vh, 7.5rem))",
-      }}
-    >
-      <div className="relative mx-auto flex w-full max-w-[1600px] flex-col items-center px-4 sm:px-6 lg:px-8 xl:px-10 max-[809px]:max-w-[350px] max-[809px]:px-0 min-[810px]:max-[1199px]:max-w-[730px] min-[810px]:max-[1199px]:px-0 min-[1440px]:px-[72px] min-[1920px]:px-[88px] min-[2560px]:px-[96px]">
-        <h2 className="text-center text-[32px] font-medium leading-none text-[#357BE8] xl:text-[60px] min-[810px]:text-[56px] min-[1440px]:text-[64px] min-[1920px]:text-[72px] min-[2560px]:text-[80px]">
-          Featured Opportunities
-        </h2>
+    <section className="flex w-full flex-col items-center overflow-x-clip bg-[#FDF8F1] px-5 pb-16 pt-24 min-[810px]:justify-center min-[810px]:px-10 min-[810px]:py-24 min-[810px]:min-h-dvh-with-fallback min-[1440px]:px-[72px]">
+      <h2 className="text-center font-fredoka text-[32px] font-medium leading-[normal] text-brand-azure min-[810px]:text-[56px] min-[1200px]:text-[64px]">
+        Featured Opportunities
+      </h2>
 
-        <p className="mt-3 max-w-[350px] text-center text-[14px] text-[#5B5B5B] md:max-w-[640px] lg:max-w-[700px] xl:max-w-[820px] xl:text-[22px] min-[810px]:text-[16px] min-[1440px]:text-[24px] min-[1920px]:text-[28px] min-[2560px]:text-[32px]">
-          Here are some upcoming volunteer opportunities you can sign up for today.
-        </p>
+      <p className="mt-3 max-w-[300px] text-center text-[16px] leading-[20px] text-brand-raisin min-[810px]:mt-4 min-[810px]:max-w-none min-[1200px]:mt-[21px] min-[1200px]:text-[20px] min-[1200px]:leading-[24px]">
+        Here are some upcoming volunteer opportunities you can sign up for
+        today.
+      </p>
 
-        <div className="relative mt-5 flex w-full items-center gap-3 lg:mt-6 xl:mt-6">
-          <Image
-            src="/home-page/opportunities-wave.svg"
-            alt=""
-            width={170}
-            height={174}
-            aria-hidden="true"
-            priority={false}
-            className="pointer-events-none absolute -top-[70px] right-[10px] z-0 hidden w-[90px] min-[810px]:block lg:-top-[88px] lg:right-[12px] lg:w-[110px] xl:-top-[105px] xl:right-[16px] xl:w-[130px]"
+      <div className="mt-6 flex w-full max-w-[1296px] items-center justify-center gap-[14px] min-[810px]:mt-10 min-[810px]:gap-[30px] min-[1200px]:mt-12 min-[1200px]:gap-[50px]">
+        <button
+          type="button"
+          onClick={() => goToPage(page - 1)}
+          aria-label="Previous opportunities"
+          disabled={totalPages <= 1}
+          className={`${ARROW_BUTTON} disabled:invisible`}
+        >
+          <ArrowIcon
+            direction="left"
+            className="h-6 w-6 min-[810px]:h-8 min-[810px]:w-8"
           />
+        </button>
 
-          <button
-            type="button"
-            onClick={() => goToPage(page - 1)}
-            aria-label="Previous opportunities"
-            disabled={totalPages <= 1}
-            className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#357BE8] shadow-[0_2px_8px_rgba(0,0,0,0.12)] transition hover:bg-[#EAF3FF] disabled:pointer-events-none disabled:opacity-0 min-[810px]:flex lg:h-12 lg:w-12"
-          >
-            <ChevronIcon direction="left" />
-          </button>
-
-          <div className="w-full overflow-x-hidden">
+        <div className="relative w-full max-w-[226px] min-[810px]:max-w-[1066px]">
+          {/* Pink mascot peeking out from behind the third card (tablet/desktop only) */}
+          <img
+            src="/home-page/opportunities-mascot.svg"
+            alt=""
+            aria-hidden
+            width={151}
+            height={177}
+            loading="lazy"
+            className="absolute -right-[48px] -top-[99px] hidden max-w-none min-[810px]:block min-[1200px]:-right-[70px]"
+          />
+          <div className="relative -my-2 w-full overflow-x-hidden py-2">
             <div
-              className="relative z-10 flex transition-transform duration-300 ease-out"
+              className="relative flex transition-transform duration-300 ease-out"
               style={{ transform: `translateX(-${page * 100}%)` }}
             >
               {Array.from({ length: totalPages }).map((_, pageIndex) => (
                 <div
                   key={pageIndex}
-                  className="grid w-full shrink-0 grid-cols-1 gap-6 min-[810px]:grid-cols-3 min-[810px]:gap-4 lg:gap-8 xl:gap-10"
+                  aria-hidden={pageIndex !== page}
+                  inert={pageIndex !== page}
+                  className="grid w-full shrink-0 grid-cols-1 gap-7 min-[810px]:grid-cols-3 min-[1200px]:gap-[50px]"
                 >
                   {OPPORTUNITIES.slice(
                     pageIndex * itemsPerView,
                     pageIndex * itemsPerView + itemsPerView,
                   ).map((opportunity) => (
-                    <OpportunityCard key={opportunity.id} opportunity={opportunity} />
+                    <OpportunityCard
+                      key={opportunity.id}
+                      opportunity={opportunity}
+                    />
                   ))}
                 </div>
               ))}
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={() => goToPage(page + 1)}
-            aria-label="Next opportunities"
-            disabled={totalPages <= 1}
-            className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#357BE8] shadow-[0_2px_8px_rgba(0,0,0,0.12)] transition hover:bg-[#EAF3FF] disabled:pointer-events-none disabled:opacity-0 min-[810px]:flex lg:h-12 lg:w-12"
-          >
-            <ChevronIcon direction="right" />
-          </button>
         </div>
 
-        {totalPages > 1 && (
-          <div className="mt-3 flex items-center gap-2 lg:mt-4">
-            {Array.from({ length: totalPages }).map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                onClick={() => goToPage(index)}
-                aria-label={`Go to slide ${index + 1}`}
-                className={`h-2.5 rounded-full transition-all ${
-                  index === page ? "w-6 bg-[#3A86FF]" : "w-2.5 bg-[#D9D9D9]"
-                }`}
-              />
-            ))}
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={() => goToPage(page + 1)}
+          aria-label="Next opportunities"
+          disabled={totalPages <= 1}
+          className={`${ARROW_BUTTON} disabled:invisible`}
+        >
+          <ArrowIcon className="h-6 w-6 min-[810px]:h-8 min-[810px]:w-8" />
+        </button>
+      </div>
 
-        <div className="mt-6 flex flex-col items-center gap-3 text-center lg:mt-7 lg:flex-row lg:justify-center lg:gap-6 lg:text-left">
-          <Image
-            src="/home-page/opportunities-pencil.svg"
-            alt=""
-            width={160}
-            height={156}
-            aria-hidden="true"
-            priority={false}
-            className="w-[80px] lg:w-[100px] xl:w-[110px]"
-          />
-
-          <p className="text-[14px] text-[#2A2A2A] lg:text-[18px] xl:text-[20px]">
-            Looking to get involved a different way? Start here:
-          </p>
-
-          <Link
-            href="/volunteer-your-way"
-            className="inline-flex items-center justify-center rounded-md bg-[#3A86FF] px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 lg:px-8 lg:py-3 lg:text-base min-[1440px]:text-[16px] min-[1920px]:text-[18px] min-[2560px]:text-[20px]"
-          >
-            Volunteer Your Way
-          </Link>
+      {totalPages > 1 && (
+        <div className="mt-[29px] flex items-center gap-4 min-[810px]:mt-9 min-[1200px]:mt-8">
+          {Array.from({ length: totalPages }).map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              onClick={() => goToPage(index)}
+              aria-label={`Go to slide ${index + 1}`}
+              aria-current={index === page}
+              className={`h-3 rounded-full transition-all ${
+                index === page ? "w-10 bg-brand-azure" : "w-3 bg-[#D1D1D6]"
+              }`}
+            />
+          ))}
         </div>
+      )}
+
+      <div className="relative mt-12 flex flex-col items-center text-center min-[810px]:mt-[52px] min-[1200px]:mt-[58px]">
+        <img
+          src="/home-page/opportunities-pencil.svg"
+          alt=""
+          aria-hidden
+          width={160}
+          height={156}
+          loading="lazy"
+          className="absolute bottom-0 right-[calc(100%+39px)] hidden h-[152px] w-auto max-w-none min-[810px]:block min-[1200px]:right-[calc(100%+44px)]"
+        />
+
+        <p className="max-w-[320px] text-[16px] leading-[20px] text-brand-raisin min-[810px]:max-w-none min-[1200px]:text-[20px] min-[1200px]:leading-[24px]">
+          Looking to get involved a different way? Start here:
+        </p>
+
+        <Link
+          href="/volunteer-your-way"
+          className="mt-6 inline-flex h-[60px] w-[254px] items-center justify-center rounded-lg bg-brand-azure font-fredoka text-[20px] font-medium text-white transition-opacity hover:opacity-90 min-[1200px]:w-[252px]"
+        >
+          Volunteer Your Way
+        </Link>
       </div>
     </section>
   );
