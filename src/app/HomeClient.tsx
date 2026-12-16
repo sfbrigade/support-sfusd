@@ -66,7 +66,7 @@ export default function HomeClient() {
         </div>
 
         <main className="relative flex flex-row justify-center p-4 max-[809px]:mx-auto max-[809px]:max-w-[350px] max-[809px]:px-0 max-[809px]:min-h-dvh-with-fallback min-[810px]:h-dvh-with-fallback min-[1440px]:px-[72px] min-[1920px]:px-[88px] min-[2560px]:px-[96px]">
-          <section className="flex flex-1 flex-col items-center justify-start gap-[calc(44*var(--hero-u))] pb-[calc(321*var(--hero-u))] pt-[calc(var(--navbar-top-offset,0px)+66px+48*var(--hero-u))] min-[810px]:gap-0 min-[810px]:pb-0 min-[810px]:pt-[calc(96px+12*var(--hero-u))] min-[1200px]:pt-[calc(96px+52*var(--hero-u))]">
+          <section className="flex flex-1 flex-col items-center justify-start gap-[calc(44*var(--hero-u))] pb-[calc(321*var(--hero-u))] pt-[calc(var(--navbar-top-offset,0px)+66px+48*var(--hero-u))] min-[810px]:gap-0 min-[810px]:pb-0 min-[810px]:pt-[calc(var(--navbar-top-offset,0px)+80px+28*var(--hero-u))] min-[1200px]:pt-[calc(var(--navbar-top-offset,0px)+80px+68*var(--hero-u))]">
             <header className="text-center min-[810px]:mb-[calc(56*var(--hero-u))]">
               <h1 className="text-[length:calc(36*var(--hero-u))] font-medium leading-[normal] tracking-[calc(0.72*var(--hero-u))] text-[#081C29] min-[810px]:text-[length:calc(64*var(--hero-u))] min-[810px]:tracking-[calc(1.28*var(--hero-u))] min-[1200px]:text-[length:calc(72*var(--hero-u))] min-[1200px]:tracking-[calc(1.44*var(--hero-u))]">
                 Get <span className="text-[#F15437]">Involved</span> with <br />
