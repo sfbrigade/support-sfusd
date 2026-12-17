@@ -196,7 +196,12 @@ export default function AboutClient() {
 
   return (
     <main>
-      <div className="flex flex-col items-center gap-8 bg-[#88B6FF] py-8 md:px-36">
+      {/* The navbar is pushed down by the beta banner; pad by the same
+          offset so it doesn't cover the heading (as SurveyClient does). */}
+      <div
+        className="flex flex-col items-center gap-8 bg-[#88B6FF] pb-8 md:px-36"
+        style={{ paddingTop: "calc(var(--navbar-top-offset, 0px) + 2rem)" }}
+      >
         <h1 className="text-center text-4xl font-medium max-lg:text-3xl max-md:text-2xl">
           Hello! We&apos;re Support SF Schools
         </h1>

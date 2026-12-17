@@ -164,3 +164,92 @@ input:checked + .slider {
     font-size: 0.81rem;
   }
 }
+
+/* Large-screen scale (Figma "Desktop Notes"): 1440px is the base; layout
+   dimensions grow by the section-heading ratio at 1920px (72/64) and lock at
+   2560px (80/64). Font sizes use the exact per-role values from the notes. */
+:root {
+  --ls: 1;
+}
+@media (min-width: 1920px) {
+  :root {
+    --ls: 1.125;
+  }
+}
+@media (min-width: 2560px) {
+  :root {
+    --ls: 1.25;
+  }
+}
+
+/* Home hero (HomeClient .hero-scale), sized from the Figma frames.
+   --hero-u is "1 Figma px" on tablet and desktop: it shrinks on short or
+   narrow screens so the text block (96px nav + banner offset + B design px)
+   stays above the
+   bridge towers, which sit K vw above the bottom of the full-width
+   illustration. It is 1px at each frame's size (1199x984, 1440x1024).
+     tablet:  K = 21.24vw, B = 633      desktop: K = 19.74vw, B = 644
+   Mobile: the hero fills the screen; text, spacing and the 824px-wide
+   illustration all scale by --hero-u so they fit below the navbar (82px +
+   banner offset) in ~840 design px (incl. slack for min text sizes). Section padding reserves the
+   illustration's height so it never overlaps the text. */
+@media (max-width: 809px) {
+  .hero-scale {
+    --hero-u: clamp(
+      0.6px,
+      calc((100vh - var(--navbar-top-offset, 0px) - 82px) / 840),
+      1px
+    );
+  }
+  @supports (height: 100dvh) {
+    .hero-scale {
+      --hero-u: clamp(
+        0.6px,
+        calc((100dvh - var(--navbar-top-offset, 0px) - 82px) / 840),
+        1px
+      );
+    }
+  }
+}
+@media (min-width: 810px) and (max-width: 1199px) {
+  .hero-scale {
+    --hero-u: clamp(
+      0.55px,
+      min(
+        calc((100vh - 21.24vw - var(--navbar-top-offset, 0px) - 96px) / 633),
+        calc((100vw - 64px) / 870)
+      ),
+      1px
+    );
+  }
+  @supports (height: 100dvh) {
+    .hero-scale {
+      --hero-u: clamp(
+        0.55px,
+        min(
+          calc((100dvh - 21.24vw - var(--navbar-top-offset, 0px) - 96px) / 633),
+          calc((100vw - 64px) / 870)
+        ),
+        1px
+      );
+    }
+  }
+}
+@media (min-width: 1200px) {
+  .hero-scale {
+    --hero-u: clamp(
+      0.55px,
+      calc((100vh - 19.74vw - var(--navbar-top-offset, 0px) - 24px - 72px * var(--ls)) / (644 + 400 * (var(--ls) - 1))),
+      1px
+    );
+  }
+  @supports (height: 100dvh) {
+    .hero-scale {
+      --hero-u: clamp(
+        0.55px,
+        calc((100dvh - 19.74vw - var(--navbar-top-offset, 0px) - 24px - 72px * var(--ls)) / (644 + 400 * (var(--ls) - 1))),
+        1px
+      );
+    }
+  }
+}

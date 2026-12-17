@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Group 12731">
+<g id="Ellipse 58">
+<circle cx="22" cy="22" r="22" fill="white"/>
+<circle cx="22" cy="22" r="22" fill="#FFC627"/>
+</g>
+<g id="Group 12730">
+<g id="Rectangle 4387">
+<use xlink:href="#stroke0_0_57" fill="#FFC627"/>
+<use xlink:href="#stroke0_0_57" fill="white"/>
+</g>
+<rect id="Rectangle 4388" x="15.882" y="17.4437" width="2.60355" height="3.12426" rx="1.30178" fill="#272728"/>
+<rect id="Rectangle 4389" x="24.7339" y="17.4437" width="2.60355" height="3.12426" rx="1.30178" fill="#272728"/>
+<path id="Ellipse 57" d="M25.7755 22.1306C25.7755 23.7122 24.1436 24.9945 22.1306 24.9945C20.1175 24.9945 18.4856 23.7122 18.4856 22.1306" stroke-width="1.32653" stroke-linecap="round" stroke="#272728"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_57" d="M6.24876 21.4111C6.24876 15.6252 10.9391 10.9349 16.725 10.9349H21.5141C29.9449 10.9349 36.7794 17.7694 36.7794 26.2002V29.792C36.7794 31.5278 35.3723 32.9349 33.6365 32.9349H17.7726C11.4081 32.9349 6.24876 27.7755 6.24876 21.4111Z"/>
+</defs>
+</svg>
