@@ -89,7 +89,7 @@ function CalendarIcon() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="mt-[0.1em] h-[1.1em] w-[1.1em] shrink-0"
+      className="h-5 w-5 shrink-0"
     >
       <rect x="3" y="4" width="18" height="18" rx="2" />
       <path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" />
@@ -107,7 +107,7 @@ function PinIcon() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="mt-[0.1em] h-[1.1em] w-[1.1em] shrink-0"
+      className="h-5 w-5 shrink-0"
     >
       <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
       <circle cx="12" cy="10" r="3" />
@@ -140,47 +140,46 @@ function ArrowIcon({
 
 function OpportunityCard({ opportunity }: { opportunity: Opportunity }) {
   return (
-    <article className="flex h-full min-h-[362px] w-full flex-col overflow-hidden rounded-2xl bg-[#FFFFFC] text-left shadow-[0_2px_6px_rgba(0,0,0,0.08)] min-[810px]:min-h-[423px] min-[1200px]:min-h-[421px]">
+    <article className="flex h-full min-h-[361px] w-full flex-col overflow-hidden rounded-2xl bg-[#FFFFFC] text-left shadow-[0_1px_2px_rgba(12,12,13,0.05)] min-[810px]:min-h-[420px] min-[810px]:max-[1199px]:rounded-lg min-[810px]:max-[1199px]:shadow-[0_1px_4px_rgba(12,12,13,0.05)] min-[1200px]:shadow-[0_1px_2px_rgba(12,12,13,0.1),0_1px_2px_rgba(12,12,13,0.05)]">
       <div
         aria-hidden
         className="h-[140px] w-full shrink-0"
         style={{ backgroundColor: opportunity.accent }}
       />
 
-      <div className="flex flex-1 flex-col px-3 pb-4 pt-4 min-[810px]:px-4 min-[810px]:pt-5">
-        <p className="text-[10px] italic text-black min-[1200px]:text-[12px]">
+      <div className="flex flex-1 flex-col p-3 min-[810px]:p-4">
+        <p className="text-[10px] italic leading-[normal] tracking-[0.02em] text-brand-raisin min-[810px]:text-[12px]">
           {opportunity.provider}
         </p>
 
-        <h3 className="mt-3 font-fredoka text-[14px] font-semibold leading-[1.2] text-black min-[810px]:text-[16px] min-[1200px]:mt-4 min-[1200px]:text-[20px]">
+        <h3 className="mt-3 font-fredoka text-[14px] font-medium leading-[normal] tracking-[0.02em] text-black min-[810px]:text-[16px] min-[1200px]:mt-4 min-[1200px]:text-[20px]">
           {opportunity.title}
         </h3>
 
-        <p className="mt-1 font-fredoka text-[12px] leading-[1.2] tracking-[0.02em] text-[#5B5B5B] min-[810px]:text-[14px] min-[1200px]:text-[16px]">
+        <p className="mt-1 font-fredoka text-[12px] leading-[normal] tracking-[0.02em] text-[#5A5A5A] min-[810px]:text-[14px] min-[1200px]:text-[16px]">
           {opportunity.description}
         </p>
 
-        <div className="mt-3 flex flex-col gap-2 font-fredoka text-[12px] leading-[1.45] tracking-[0.02em] text-[#5B5B5B] min-[810px]:text-[14px] min-[1200px]:text-[16px]">
-          <p className="flex gap-2">
+        <div className="mt-3 flex flex-col gap-2 font-fredoka text-[12px] leading-[normal] tracking-[0.02em] text-[#5A5A5A] min-[810px]:text-[14px] min-[1200px]:text-[16px] [&_*]:font-fredoka">
+          <p className="flex items-center gap-2">
             <CalendarIcon />
             {opportunity.date}
           </p>
           <p className="flex gap-2">
             <PinIcon />
-            <span>
-              {opportunity.schoolName}
-              <br />
-              {opportunity.location}
+            <span className="flex flex-col gap-1">
+              <span>{opportunity.schoolName}</span>
+              <span>{opportunity.location}</span>
             </span>
           </p>
         </div>
 
         <Link
           href="/survey"
-          className="mt-auto inline-flex h-[30px] w-fit items-center gap-2 self-start rounded border border-brand-azure/50 px-4 font-fredoka text-[12px] font-medium text-brand-azure transition-colors hover:bg-[#EAF3FF] min-[810px]:h-9 min-[810px]:text-[14px] min-[1200px]:text-[16px]"
+          className="mt-auto inline-flex h-[30px] w-fit items-center gap-2 self-start rounded border border-brand-azure px-4 font-fredoka text-[12px] font-medium tracking-[0.02em] text-brand-azure transition-colors hover:bg-[#EAF3FF] min-[810px]:h-9 min-[810px]:text-[14px] min-[1200px]:text-[16px]"
         >
           Sign up on their website
-          <ArrowIcon className="h-[1.1em] w-[1.1em]" />
+          <ArrowIcon className="h-[14px] w-[14px] min-[810px]:h-5 min-[810px]:w-5" />
         </Link>
       </div>
     </article>
@@ -188,7 +187,7 @@ function OpportunityCard({ opportunity }: { opportunity: Opportunity }) {
 }
 
 const ARROW_BUTTON =
-  "flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-brand-azure shadow-[0_2px_8px_rgba(0,0,0,0.12)] transition-colors hover:bg-[#EAF3FF] min-[810px]:h-16 min-[810px]:w-16";
+  "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-brand-azure shadow-[0_2px_8px_rgba(0,0,0,0.12)] transition-colors hover:bg-[#EAF3FF] min-[810px]:h-16 min-[810px]:w-16";
 
 // Figma: Home › "Featured Opportunities" (desktop 18332:3817, tablet 18332:5701, mobile 18332:7584).
 // Breakpoints follow the rest of the home page: mobile ≤809, tablet 810–1199, desktop ≥1200.
@@ -217,17 +216,17 @@ export default function Opportunities() {
     setPage((index + totalPages) % totalPages);
 
   return (
-    <section className="flex w-full flex-col items-center overflow-x-clip bg-[#FDF8F1] px-5 pb-16 pt-24 min-[810px]:justify-center min-[810px]:px-10 min-[810px]:py-24 min-[810px]:min-h-dvh-with-fallback min-[1440px]:px-[72px]">
-      <h2 className="text-center font-fredoka text-[32px] font-medium leading-[normal] text-brand-azure min-[810px]:text-[56px] min-[1200px]:text-[64px]">
+    <section className="flex w-full flex-col items-center overflow-x-clip bg-[#FDF8F1] px-5 py-[60px] min-[810px]:justify-center min-[810px]:px-10 min-[810px]:py-20 min-[810px]:min-h-dvh-with-fallback min-[1200px]:py-[109px] min-[1440px]:px-[72px]">
+      <h2 className="text-center font-fredoka text-[32px] font-medium leading-[normal] tracking-[0.02em] text-brand-azure min-[810px]:text-[56px] min-[1200px]:text-[64px]">
         Featured Opportunities
       </h2>
 
-      <p className="mt-3 max-w-[300px] text-center text-[16px] leading-[20px] text-brand-raisin min-[810px]:mt-4 min-[810px]:max-w-none min-[1200px]:mt-[21px] min-[1200px]:text-[20px] min-[1200px]:leading-[24px]">
+      <p className="mt-6 text-center text-[16px] leading-[normal] tracking-[0.02em] text-brand-raisin min-[1200px]:text-[20px] min-[1200px]:leading-[24px]">
         Here are some upcoming volunteer opportunities you can sign up for
         today.
       </p>
 
-      <div className="mt-6 flex w-full max-w-[1296px] items-center justify-center gap-[14px] min-[810px]:mt-10 min-[810px]:gap-[30px] min-[1200px]:mt-12 min-[1200px]:gap-[50px]">
+      <div className="mt-8 flex w-full max-w-[1296px] items-center justify-center gap-[18px] min-[810px]:mt-10 min-[810px]:gap-[28.75px] min-[1200px]:mt-12 min-[1200px]:gap-[50px]">
         <button
           type="button"
           onClick={() => goToPage(page - 1)}
@@ -250,7 +249,7 @@ export default function Opportunities() {
             width={151}
             height={177}
             loading="lazy"
-            className="absolute -right-[48px] -top-[99px] hidden max-w-none min-[810px]:block min-[1200px]:-right-[70px]"
+            className="absolute -right-[59px] -top-[95px] hidden max-w-none min-[810px]:block min-[1200px]:-right-[70px] min-[1200px]:-top-[99px]"
           />
           <div className="relative -my-2 w-full overflow-x-hidden py-2">
             <div
@@ -291,7 +290,7 @@ export default function Opportunities() {
       </div>
 
       {totalPages > 1 && (
-        <div className="mt-[29px] flex items-center gap-4 min-[810px]:mt-9 min-[1200px]:mt-8">
+        <div className="mt-6 flex items-center gap-4 min-[810px]:mt-8">
           {Array.from({ length: totalPages }).map((_, index) => (
             <button
               key={index}
@@ -299,15 +298,17 @@ export default function Opportunities() {
               onClick={() => goToPage(index)}
               aria-label={`Go to slide ${index + 1}`}
               aria-current={index === page}
-              className={`h-3 rounded-full transition-all ${
-                index === page ? "w-10 bg-brand-azure" : "w-3 bg-[#D1D1D6]"
+              className={`h-3 rounded-full transition-all min-[810px]:h-4 ${
+                index === page
+                  ? "w-10 bg-brand-azure"
+                  : "w-3 bg-[#D1D1D6] min-[810px]:w-4"
               }`}
             />
           ))}
         </div>
       )}
 
-      <div className="relative mt-12 flex flex-col items-center text-center min-[810px]:mt-[52px] min-[1200px]:mt-[58px]">
+      <div className="relative mt-8 flex flex-col items-center text-center min-[810px]:mt-10 min-[1200px]:mt-12">
         <img
           src="/home-page/opportunities-pencil.svg"
           alt=""
@@ -315,16 +316,16 @@ export default function Opportunities() {
           width={160}
           height={156}
           loading="lazy"
-          className="absolute bottom-0 right-[calc(100%+39px)] hidden h-[152px] w-auto max-w-none min-[810px]:block min-[1200px]:right-[calc(100%+44px)]"
+          className="absolute -bottom-[18px] right-[calc(50%+217px)] hidden h-[155px] w-auto max-w-none min-[810px]:block min-[1200px]:-bottom-1 min-[1200px]:right-[calc(50%+268px)]"
         />
 
-        <p className="max-w-[320px] text-[16px] leading-[20px] text-brand-raisin min-[810px]:max-w-none min-[1200px]:text-[20px] min-[1200px]:leading-[24px]">
+        <p className="text-[16px] leading-6 tracking-[0.02em] text-brand-raisin min-[1200px]:text-[20px] min-[1200px]:leading-[24px]">
           Looking to get involved a different way? Start here:
         </p>
 
         <Link
           href="/volunteer-your-way"
-          className="mt-6 inline-flex h-[60px] w-[254px] items-center justify-center rounded-lg bg-brand-azure font-fredoka text-[20px] font-medium text-white transition-opacity hover:opacity-90 min-[1200px]:w-[252px]"
+          className="mt-8 inline-flex h-[60px] items-center justify-center rounded-lg bg-brand-azure px-6 py-3 font-fredoka text-[22px] font-medium leading-[36px] tracking-[0.44px] text-white transition-opacity hover:opacity-90 min-[810px]:mt-8"
         >
           Volunteer Your Way
         </Link>

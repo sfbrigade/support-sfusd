@@ -61,20 +61,20 @@ const PROCESS_STEPS: ProcessStep[] = [
 // Breakpoints follow the rest of the home page: mobile ≤809, tablet 810–1199, desktop ≥1200.
 export default function OurProcess() {
   return (
-    <section className="flex w-full flex-col items-center bg-[#FDF8F1] px-5 pb-16 pt-[68px] min-[810px]:justify-center min-[810px]:px-10 min-[810px]:py-24 min-[810px]:min-h-dvh-with-fallback min-[1440px]:px-[72px]">
-      <h2 className="text-center font-fredoka text-[32px] font-medium leading-[normal] text-brand-azure min-[810px]:text-[56px] min-[1200px]:text-[64px]">
+    <section className="flex w-full flex-col items-center bg-[#FDF8F1] px-5 py-[60px] min-[810px]:justify-center min-[810px]:px-10 min-[810px]:py-20 min-[810px]:min-h-dvh-with-fallback min-[1200px]:py-[120px] min-[1440px]:px-[72px]">
+      <h2 className="text-center font-fredoka text-[32px] font-medium leading-[normal] tracking-[0.02em] text-brand-azure min-[810px]:text-[56px] min-[1200px]:text-[64px]">
         Our Process
       </h2>
 
-      <ol className="mt-[67px] grid w-full max-w-[350px] grid-cols-1 gap-[73px] min-[810px]:mt-[78px] min-[810px]:max-w-[1296px] min-[810px]:grid-cols-3 min-[810px]:gap-12 min-[1200px]:mt-[87px]">
+      <ol className="mt-16 grid w-full max-w-[350px] grid-cols-1 gap-[72px] min-[810px]:mt-20 min-[810px]:max-w-[1296px] min-[810px]:grid-cols-3 min-[810px]:gap-12 min-[1200px]:mt-[87px]">
         {PROCESS_STEPS.map((step) => (
           <li
             key={step.number}
-            className="relative flex flex-col items-center rounded-2xl bg-white px-8 pb-8 pt-7 text-center min-[810px]:px-4 min-[810px]:pb-4 min-[810px]:pt-6 min-[1200px]:px-8 min-[1200px]:pb-8 min-[1200px]:pt-[30px]"
+            className="relative flex flex-col items-center rounded-xl bg-white p-8 text-center min-[810px]:p-6 min-[1200px]:rounded-2xl min-[1200px]:px-8 min-[1200px]:pb-8 min-[1200px]:pt-8"
           >
             <span
               aria-hidden
-              className="absolute -top-8 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full bg-brand-azure font-fredoka text-[20px] font-semibold text-white min-[810px]:-top-10 min-[810px]:h-14 min-[810px]:w-14 min-[810px]:text-[22px]"
+              className="absolute -top-8 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full bg-brand-azure font-fredoka text-[20px] font-semibold tracking-[0.4px] text-[#FFFFFC] min-[810px]:-top-10 min-[810px]:h-14 min-[810px]:w-14"
             >
               {step.number}
             </span>
@@ -85,15 +85,15 @@ export default function OurProcess() {
               width={step.imageWidth}
               height={step.imageHeight}
               loading="lazy"
-              className="h-[140px] w-auto min-[810px]:h-[130px] min-[1200px]:h-[156px]"
+              className="h-[140px] w-auto min-[810px]:h-[124px] min-[1200px]:h-[155px]"
             />
 
-            <h3 className="mt-[30px] font-fredoka text-[20px] font-medium leading-[normal] text-brand-azure min-[810px]:mt-[22px] min-[1200px]:mt-6 min-[1200px]:text-[24px]">
+            <h3 className="mt-6 font-fredoka text-[20px] font-medium leading-[28px] text-brand-azure min-[810px]:mt-5 min-[1200px]:mt-6 min-[1200px]:text-[24px] min-[1200px]:leading-[normal]">
               <span className="sr-only">Step {step.number}: </span>
               {step.title}
             </h3>
 
-            <p className="mt-1.5 text-[14px] leading-[17px] text-brand-raisin min-[810px]:leading-[18px] min-[1200px]:text-[20px] min-[1200px]:leading-[24px]">
+            <p className="mt-2 text-[14px] leading-[normal] text-black min-[1200px]:text-[20px] min-[1200px]:leading-[24px]">
               {step.description}
             </p>
           </li>
@@ -102,7 +102,7 @@ export default function OurProcess() {
 
       <Link
         href="/volunteer-your-way"
-        className="mt-8 inline-flex h-[60px] w-[254px] items-center justify-center rounded-lg bg-brand-azure font-fredoka text-[20px] font-medium text-white transition-opacity hover:opacity-90 min-[810px]:mt-10 min-[1200px]:mt-12 min-[1200px]:w-[252px]"
+        className="mt-8 inline-flex h-[60px] items-center justify-center rounded-lg bg-brand-azure px-6 py-3 font-fredoka text-[22px] font-medium leading-[36px] tracking-[0.44px] text-white transition-opacity hover:opacity-90 min-[810px]:mt-10 min-[1200px]:mt-12"
       >
         Volunteer Your Way
       </Link>

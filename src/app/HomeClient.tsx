@@ -90,18 +90,18 @@ export default function HomeClient() {
             <Link
               href="/volunteer-your-way"
               onClick={trackHeroVolunteerClick}
-              className="flex h-[max(44px,calc(54*var(--hero-u)))] items-center justify-center gap-[calc(16*var(--hero-u))] rounded-full bg-[#FFC627] px-[calc(24*var(--hero-u))] min-[810px]:h-[max(52px,calc(72*var(--hero-u)))] min-[810px]:gap-[calc(16*var(--hero-u))] min-[810px]:px-[calc(24*var(--hero-u))]"
+              className="flex h-[max(44px,calc(54*var(--hero-u)))] items-center justify-center gap-4 rounded-full bg-[#FFC627] px-6 min-[810px]:h-[72px]"
             >
-              <span className="font-fredoka text-[length:max(14px,calc(16*var(--hero-u)))] font-medium leading-5 tracking-[calc(0.32*var(--hero-u))] text-[#081C29] min-[810px]:text-[length:max(18px,calc(20*var(--hero-u)))] min-[810px]:leading-[max(28px,calc(36*var(--hero-u)))] min-[810px]:tracking-[calc(0.4*var(--hero-u))] min-[1200px]:text-[length:max(18px,calc(24*var(--hero-u)))] min-[1200px]:tracking-[calc(0.48*var(--hero-u))]">
+              <span className="font-fredoka text-[16px] font-medium leading-5 tracking-[0.32px] text-[#081C29] min-[810px]:text-[20px] min-[810px]:leading-[36px] min-[810px]:tracking-[0.4px] min-[1200px]:text-[24px] min-[1200px]:tracking-[0.48px]">
                 Volunteer Your Way
               </span>
-              <span className="size-[max(28px,calc(36*var(--hero-u)))] min-[810px]:size-[max(38px,calc(52*var(--hero-u)))] flex items-center justify-center rounded-full bg-[#FFE59D]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFE59D] min-[810px]:h-[52px] min-[810px]:w-[52px]">
                 <Image
                   src="/home-page/arrow-right.svg"
                   alt=""
                   width={24}
                   height={24}
-                  className="size-[max(14px,calc(16*var(--hero-u)))] min-[810px]:size-[max(18px,calc(24*var(--hero-u)))]"
+                  className="h-4 w-4 min-[810px]:h-6 min-[810px]:w-6"
                 />
               </span>
             </Link>

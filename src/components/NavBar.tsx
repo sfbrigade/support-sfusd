@@ -102,7 +102,7 @@ const Navbar = ({ topOffset = 0 }: { topOffset?: number }) => {
                   stroke="currentColor"
                   strokeWidth="2"
                   strokeLinecap="round"
-                  className="size-6 text-[#222222]"
+                  className="h-6 w-6 text-[#222222]"
                 >
                   <path d="M6 6l12 12M18 6L6 18" />
                 </svg>
