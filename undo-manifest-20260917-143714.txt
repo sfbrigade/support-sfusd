@@ -1,0 +1,13 @@
+# Undo manifest — restores each branch to its pre-script state.
+# To undo one branch:
+#   git push git@github.com:sfbrigade/support-sfusd.git <before-sha>:refs/heads/<branch> --force
+# generated 2026-09-17T21:37:14Z
+
+brandon.feature/opportunities: before=64d45b8ca92a6a8665de4967663554505aeeee7c after=69cb7f30eb5d2d1a4f9bb5c9a4bbf8a6ea9cd3a0
+feature/add-a11y-tooling-2: before=3ea4ea13a1fbd8a5a5ad1a1e9867574f20fc0c75 after=45ab63cc5875c2e9eae4b7197b370a417a49358b
+feature/brandon.our-process: before=a1df5fe66c2ed0771d1b8f69518324df95e81eee after=d24d2d4b32adde1adf367c2b8652a7bed436b4ba
+feature/opportunity-schema: before=6b861482af2ab86841250665be5279c7d8a795a9 after=7a1a217625705fa5599a919e9715a10ccb86b9c1
+feature/payload-opportunities: before=9df728664f3e484049816b2f6c95404340734dda after=c8059383bf068fb12c92189d674f403c7ad1871d
+feature/volunteer-your-way: before=e25e1e49eee0d183df4ba309e48eaf5e9658d989 after=796f89015a13c45c285dad6aa4fb4271262c2cca
+fix/persist-prod-db-on-build: before=48e0cfd8b1de904e65ee4fb17a10cbf44e41f926 after=0f365ea149f801a6c06b7cfebc8f6dee5685d964
+how-it-works-line: before=4d0365b0f42ce533f5d8d8d2f11a5879ddb9a2cb after=4febf1ce2e60acd8790816ae179f42e462b7159d
