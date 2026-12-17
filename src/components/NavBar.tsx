@@ -41,21 +41,27 @@ const Navbar = ({ topOffset = 0 }: { topOffset?: number }) => {
                   : "bg-[#E9FAFC]"
       }`}
     >
-      <div className="font-[family:var(--font-fredoka)] mx-auto w-full max-w-[1600px] font-medium max-[809px]:max-w-[350px] min-[810px]:px-10 min-[1440px]:px-[72px] min-[1920px]:px-[88px] min-[2560px]:px-[96px]">
+      <div className="font-[family:var(--font-fredoka)] mx-auto w-full max-w-[1600px] font-medium max-[809px]:max-w-[350px] min-[810px]:px-10 min-[1440px]:px-[72px] min-[1920px]:max-w-[calc(1296px*var(--ls)+176px)] min-[1920px]:px-[88px] min-[2560px]:max-w-[calc(1296px*var(--ls)+192px)] min-[2560px]:px-[96px]">
         {/* Desktop / tablet navigation (Figma "Navbar Desktop") */}
-        <div className="hidden h-[72px] items-center justify-between gap-6 rounded-2xl bg-[#FFFFFC] px-6 shadow-[0_4px_2px_-1px_rgba(12,12,13,0.1),0_4px_2px_-1px_rgba(12,12,13,0.05)] max-[899px]:gap-4 min-[810px]:flex">
+        <div className="hidden h-[72px] items-center justify-between gap-6 rounded-2xl bg-[#FFFFFC] px-6 shadow-[0_4px_2px_-1px_rgba(12,12,13,0.1),0_4px_2px_-1px_rgba(12,12,13,0.05)] max-[899px]:gap-4 min-[810px]:flex min-[1920px]:h-[calc(72px*var(--ls))] min-[1920px]:px-[calc(24px*var(--ls))]">
           <Link
             href="/"
             className="flex shrink-0 items-center gap-4 max-[899px]:gap-3"
             onClick={closeMenu}
           >
-            <Image src="/icons/logo-icon.svg" alt="" width={44} height={44} />
-            <p className="whitespace-nowrap font-fredoka text-[24px] leading-9 tracking-[0.48px] text-[#081C29] max-[899px]:text-[20px] max-[899px]:tracking-[0.4px]">
+            <Image
+              src="/icons/logo-icon.svg"
+              alt=""
+              width={44}
+              height={44}
+              className="min-[1920px]:h-[calc(44px*var(--ls))] min-[1920px]:w-[calc(44px*var(--ls))]"
+            />
+            <p className="whitespace-nowrap font-fredoka text-[24px] leading-9 tracking-[0.48px] text-[#081C29] max-[899px]:text-[20px] max-[899px]:tracking-[0.4px] min-[1920px]:text-[28px] min-[1920px]:tracking-[0.56px] min-[2560px]:text-[32px] min-[2560px]:tracking-[0.64px]">
               Support SF Schools
             </p>
           </Link>
 
-          <div className="flex items-center gap-8 whitespace-nowrap text-[16px] leading-9 tracking-[0.32px] text-[#081C29] max-[899px]:gap-5 [&>*]:font-fredoka">
+          <div className="flex items-center gap-8 whitespace-nowrap text-[16px] leading-9 tracking-[0.02em] text-[#081C29] max-[899px]:gap-5 min-[1920px]:gap-9 min-[1920px]:text-[18px] min-[2560px]:gap-10 min-[2560px]:text-[20px] [&>*]:font-fredoka">
             <Link href="/map" className="hover:underline">
               Find a Public School
             </Link>

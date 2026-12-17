@@ -165,6 +165,23 @@ input:checked + .slider {
   }
 }
 
+/* Large-screen scale (Figma "Desktop Notes"): 1440px is the base; layout
+   dimensions grow by the section-heading ratio at 1920px (72/64) and lock at
+   2560px (80/64). Font sizes use the exact per-role values from the notes. */
+:root {
+  --ls: 1;
+}
+@media (min-width: 1920px) {
+  :root {
+    --ls: 1.125;
+  }
+}
+@media (min-width: 2560px) {
+  :root {
+    --ls: 1.25;
+  }
+}
+
 /* Home hero (HomeClient .hero-scale), sized from the Figma frames.
    --hero-u is "1 Figma px" on tablet and desktop: it shrinks on short or
    narrow screens so the text block (96px nav + banner offset + B design px)
@@ -222,7 +239,7 @@ input:checked + .slider {
   .hero-scale {
     --hero-u: clamp(
       0.55px,
-      calc((100vh - 19.74vw - var(--navbar-top-offset, 0px) - 96px) / 644),
+      calc((100vh - 19.74vw - var(--navbar-top-offset, 0px) - 24px - 72px * var(--ls)) / (644 + 400 * (var(--ls) - 1))),
       1px
     );
   }
@@ -230,7 +247,7 @@ input:checked + .slider {
     .hero-scale {
       --hero-u: clamp(
         0.55px,
-        calc((100dvh - 19.74vw - var(--navbar-top-offset, 0px) - 96px) / 644),
+        calc((100dvh - 19.74vw - var(--navbar-top-offset, 0px) - 24px - 72px * var(--ls)) / (644 + 400 * (var(--ls) - 1))),
         1px
       );
     }

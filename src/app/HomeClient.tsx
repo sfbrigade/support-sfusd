@@ -66,9 +66,9 @@ export default function HomeClient() {
         </div>
 
         <main className="relative flex flex-row justify-center p-4 max-[809px]:mx-auto max-[809px]:max-w-[350px] max-[809px]:px-0 max-[809px]:min-h-dvh-with-fallback min-[810px]:h-dvh-with-fallback min-[1440px]:px-[72px] min-[1920px]:px-[88px] min-[2560px]:px-[96px]">
-          <section className="flex flex-1 flex-col items-center justify-start gap-[calc(44*var(--hero-u))] pb-[calc(321*var(--hero-u))] pt-[calc(var(--navbar-top-offset,0px)+66px+48*var(--hero-u))] min-[810px]:gap-0 min-[810px]:pb-0 min-[810px]:pt-[calc(var(--navbar-top-offset,0px)+80px+28*var(--hero-u))] min-[1200px]:pt-[calc(var(--navbar-top-offset,0px)+80px+68*var(--hero-u))]">
-            <header className="text-center min-[810px]:mb-[calc(56*var(--hero-u))]">
-              <h1 className="text-[length:calc(36*var(--hero-u))] font-medium leading-[normal] tracking-[calc(0.72*var(--hero-u))] text-[#081C29] min-[810px]:text-[length:calc(64*var(--hero-u))] min-[810px]:tracking-[calc(1.28*var(--hero-u))] min-[1200px]:text-[length:calc(72*var(--hero-u))] min-[1200px]:tracking-[calc(1.44*var(--hero-u))]">
+          <section className="flex flex-1 flex-col items-center justify-start gap-[calc(44*var(--hero-u))] pb-[calc(321*var(--hero-u))] pt-[calc(var(--navbar-top-offset,0px)+66px+48*var(--hero-u))] min-[810px]:gap-0 min-[810px]:pb-0 min-[810px]:pt-[calc(var(--navbar-top-offset,0px)+80px+28*var(--hero-u))] min-[1200px]:pt-[calc(var(--navbar-top-offset,0px)+8px+72px*var(--ls)+68*var(--hero-u))]">
+            <header className="text-center min-[810px]:mb-[calc(56*var(--hero-u))] min-[1920px]:mb-[calc(63*var(--hero-u))] min-[2560px]:mb-[calc(70*var(--hero-u))]">
+              <h1 className="text-[length:calc(36*var(--hero-u))] font-medium leading-[normal] tracking-[calc(0.72*var(--hero-u))] text-[#081C29] min-[810px]:text-[length:calc(64*var(--hero-u))] min-[810px]:tracking-[calc(1.28*var(--hero-u))] min-[1200px]:text-[length:calc(72*var(--hero-u))] min-[1200px]:tracking-[calc(1.44*var(--hero-u))] min-[1920px]:text-[length:calc(80*var(--hero-u))] min-[1920px]:tracking-[calc(1.6*var(--hero-u))] min-[2560px]:text-[length:calc(88*var(--hero-u))] min-[2560px]:tracking-[calc(1.76*var(--hero-u))]">
                 Get <span className="text-[#F15437]">Involved</span> with <br />
                 <span className="text-[#F15437]">
                   San Francisco <br className="min-[810px]:hidden" />
@@ -77,7 +77,7 @@ export default function HomeClient() {
               </h1>
             </header>
 
-            <div className="max-w-[311px] text-center text-[length:max(14px,calc(16*var(--hero-u)))] leading-[max(20px,calc(24*var(--hero-u)))] tracking-[calc(0.32*var(--hero-u))] text-[#081C29] min-[810px]:mb-[calc(80*var(--hero-u))] min-[810px]:max-w-[max(560px,calc(647*var(--hero-u)))] min-[810px]:text-[length:max(16px,calc(20*var(--hero-u)))] min-[810px]:leading-[max(26px,calc(36*var(--hero-u)))] min-[810px]:tracking-[calc(0.4*var(--hero-u))]">
+            <div className="max-w-[311px] text-center text-[length:max(14px,calc(16*var(--hero-u)))] leading-[max(20px,calc(24*var(--hero-u)))] tracking-[calc(0.32*var(--hero-u))] text-[#081C29] min-[810px]:mb-[calc(80*var(--hero-u))] min-[810px]:max-w-[max(560px,calc(647*var(--hero-u)))] min-[810px]:text-[length:max(16px,calc(20*var(--hero-u)))] min-[810px]:leading-[max(26px,calc(36*var(--hero-u)))] min-[810px]:tracking-[calc(0.4*var(--hero-u))] min-[1920px]:mb-[calc(90*var(--hero-u))] min-[1920px]:max-w-[calc(712*var(--hero-u))] min-[1920px]:text-[length:calc(22*var(--hero-u))] min-[1920px]:leading-[calc(40*var(--hero-u))] min-[1920px]:tracking-[calc(0.44*var(--hero-u))] min-[2560px]:mb-[calc(100*var(--hero-u))] min-[2560px]:max-w-[calc(776*var(--hero-u))] min-[2560px]:text-[length:calc(24*var(--hero-u))] min-[2560px]:leading-[calc(43*var(--hero-u))] min-[2560px]:tracking-[calc(0.48*var(--hero-u))]">
               <p className="mb-3 min-[810px]:mb-[max(12px,calc(36*var(--hero-u)))]">
                 Our public schools need support.
               </p>
@@ -90,18 +90,18 @@ export default function HomeClient() {
             <Link
               href="/volunteer-your-way"
               onClick={trackHeroVolunteerClick}
-              className="flex h-[max(44px,calc(54*var(--hero-u)))] items-center justify-center gap-4 rounded-full bg-[#FFC627] px-6 min-[810px]:h-[72px]"
+              className="flex h-[max(44px,calc(54*var(--hero-u)))] items-center justify-center gap-4 rounded-full bg-[#FFC627] px-6 min-[810px]:h-[72px] min-[1200px]:h-[calc(72px*var(--ls))] min-[1200px]:gap-[calc(16px*var(--ls))] min-[1200px]:px-[calc(24px*var(--ls))]"
             >
-              <span className="font-fredoka text-[16px] font-medium leading-5 tracking-[0.32px] text-[#081C29] min-[810px]:text-[20px] min-[810px]:leading-[36px] min-[810px]:tracking-[0.4px] min-[1200px]:text-[24px] min-[1200px]:tracking-[0.48px]">
+              <span className="font-fredoka text-[16px] font-medium leading-5 tracking-[0.32px] text-[#081C29] min-[810px]:text-[20px] min-[810px]:leading-[36px] min-[810px]:tracking-[0.4px] min-[1200px]:text-[24px] min-[1200px]:tracking-[0.48px] min-[1920px]:text-[28px] min-[1920px]:leading-[40px] min-[1920px]:tracking-[0.56px] min-[2560px]:text-[32px] min-[2560px]:leading-[44px] min-[2560px]:tracking-[0.64px]">
                 Volunteer Your Way
               </span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFE59D] min-[810px]:h-[52px] min-[810px]:w-[52px]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFE59D] min-[810px]:h-[52px] min-[810px]:w-[52px] min-[1200px]:h-[calc(52px*var(--ls))] min-[1200px]:w-[calc(52px*var(--ls))]">
                 <Image
                   src="/home-page/arrow-right.svg"
                   alt=""
                   width={24}
                   height={24}
-                  className="h-4 w-4 min-[810px]:h-6 min-[810px]:w-6"
+                  className="h-4 w-4 min-[810px]:h-6 min-[810px]:w-6 min-[1200px]:h-[calc(24px*var(--ls))] min-[1200px]:w-[calc(24px*var(--ls))]"
                 />
               </span>
             </Link>
